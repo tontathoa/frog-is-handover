@@ -761,6 +761,15 @@ FIXES.push({
   ],
 });
 
+// FI-AMP600DSP showed copies of the FI-AMP1200DSP photos; the user chose the data sheet photos instead
+// (slotted chassis of the 300/850DSP family; the front label there reads FI-AMP300DSP).
+FIXES.push({
+  id: '2026-11-23-amp600dsp-data-sheet-photos',
+  products: [
+    { slug: 'fi-amp600dsp', set: { images: ["uploads/products/2026/11/fi-amp600dsp-1-75957d.jpg", "uploads/products/2026/11/fi-amp600dsp-2-0a9073.jpg", "uploads/products/2026/11/fi-amp600dsp-3-48c6c7.jpg"] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', ...JSON_COLUMNS]);
