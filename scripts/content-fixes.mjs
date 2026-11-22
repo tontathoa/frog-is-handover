@@ -745,6 +745,22 @@ FIXES.push({
   ],
 });
 
+// Rack amplifier photos were the old WordPress 492 px shots (the 1U body only ~90 px tall), blurry once the gallery
+// scales them up. Same views taken from the photos embedded in each product's data sheet PDF (1300-5600 px).
+FIXES.push({
+  id: '2026-11-23-amp-photos-from-data-sheets',
+  products: [
+    { slug: 'fi-amp8', set: { images: ["uploads/products/2026/10/fi-amp8-1-2abc96.jpg", "uploads/products/2026/11/fi-amp8-2-2c2dde.jpg", "uploads/2018/08/FI-AMP8-3.jpg"] } },
+    { slug: 'fi-amp2', set: { images: ["uploads/products/2026/11/fi-amp2-1-b26e6f.jpg", "uploads/products/2026/11/fi-amp2-2-8f6c8e.jpg", "uploads/products/2026/11/fi-amp2-3-e34e41.jpg"] } },
+    { slug: 'fi-amp4', set: { images: ["uploads/products/2026/11/fi-amp4-1-33ebe6.jpg", "uploads/products/2026/11/fi-amp4-2-e88286.jpg", "uploads/products/2026/11/fi-amp4-3-6782df.jpg"] } },
+    { slug: 'fi-amp850dsp', set: { images: ["uploads/products/2026/11/fi-amp850dsp-1-b9a4ca.jpg", "uploads/products/2026/10/fi-amp850dsp-2-13544d.jpg", "uploads/products/2026/11/fi-amp850dsp-3-ba01a8.jpg"] } },
+    { slug: 'fi-amp1200dsp', set: { images: ["uploads/products/2026/11/fi-amp1200dsp-1-e38674.jpg", "uploads/products/2026/11/fi-amp1200dsp-2-fba250.jpg", "uploads/products/2026/11/fi-amp1200dsp-3-44e306.jpg"] } },
+    { slug: 'fi-amp500x2', set: { images: ["uploads/products/2026/11/fi-amp500x2-1-a94ac5.jpg", "uploads/products/2026/11/fi-amp500x2-2-ce7a3a.jpg", "uploads/products/2026/10/fi-amp500x2-3-673e84.jpg"] } },
+    { slug: 'fi-amp850x2', set: { images: ["uploads/products/2026/11/fi-amp500x2-1-a94ac5.jpg", "uploads/products/2026/11/fi-amp500x2-2-ce7a3a.jpg", "uploads/products/2026/10/fi-amp850x2-3-c8c0b6.jpg"] } },
+    { slug: 'fi-dsp1616', set: { images: ["uploads/products/2026/11/fi-dsp1616-1-e87db7.jpg", "uploads/products/2026/11/fi-dsp1616-2-782160.jpg"] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', ...JSON_COLUMNS]);
