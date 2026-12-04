@@ -770,6 +770,72 @@ FIXES.push({
   ],
 });
 
+// Partner (WeChat, Gabriel 2026-12-03): new 8" in-ceiling subwoofer FI-SUB8CS, which takes the place of the discontinued
+// FI-CSUB6P (hidden, kept in the admin; next.config.ts sends its old address here). Not published until the partner
+// confirms them: colour (the sheet says black, the photos show a white grille) and weight (not given).
+FIXES.push({
+  id: '2026-12-04-fi-sub8cs-replaces-csub6p',
+  products: [
+    {
+      slug: 'fi-sub8cs',
+      create: { collection: 'subwoofers', product_line: 'installation', sort_order: 3, is_new: 1 },
+      set: {
+        title: 'FI-SUB8CS',
+        subtitle: '8 inch in-ceiling subwoofer with front-mounted terminal',
+        images: [
+          'uploads/products/2026/12/fi-sub8cs-1-a335ff.jpg',
+          'uploads/products/2026/12/fi-sub8cs-2-ab0487.jpg',
+          'uploads/products/2026/12/fi-sub8cs-3-205bca.jpg',
+          'uploads/products/2026/12/fi-sub8cs-4-e93753.jpg',
+        ],
+        files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-sub8cs-data-sheet.pdf' }],
+        description: paragraphs(
+          'The FI-SUB8CS is an 8-inch in-ceiling subwoofer built to extend the low end of distributed ceiling systems without complicating the installation. A single 8-inch woofer delivers 150 W continuous and 300 W peak at 8 Ω, with 90 dB (1 W / 1 m) sensitivity and an effective range of 40 Hz to 1 kHz, for high sound pressure levels and wide dynamics with background music, paging and multimedia programmes.',
+          'The grille is held by at least ten N42 high-strength magnets and metal clips, for fast, tool-free access to the driver and wiring. Mounting protection is layered: the driver is reinforced in the baffle, and both the steel back can and the grille have their own safety rope.',
+          'The front-mounted Phoenix terminal keeps all connections at the front of the unit, so cables can be connected and tested before the loudspeaker is lifted into the ceiling.',
+        ),
+        features: [
+          '8" Woofer, 150 W: Single 8" low-frequency driver, 8 Ω nominal impedance, 300 W peak power.',
+          'Deep Low-Frequency Range: Effective range 40 Hz – 1 kHz with 90 dB (1 W / 1 m) sensitivity.',
+          'High SPL & Wide Dynamics: High output and dynamic response for background music, paging and multimedia playback.',
+          'Front-Terminal Design: Front-mounted Phoenix terminal keeps the wiring accessible during commissioning.',
+          'Magnetic Grille: At least ten N42 high-strength magnets plus metal clips hold the grille firmly and allow tool-free removal.',
+          'Layered Mounting Protection: Reinforced driver fixing, a steel safety rope on the back can and a safety rope on the grille.',
+          'Etched Metal Grille: Metal mesh grille with a clean, low-profile architectural finish.',
+          'Steel Back Can: Steel rear enclosure for structural rigidity and stable acoustic performance.',
+        ],
+        applications: [
+          'In-ceiling background music and paging systems',
+          'Conference rooms and boardrooms',
+          'Hotels, retail and restaurants',
+          'Auditoriums, classrooms and multipurpose spaces',
+        ],
+        specs: table([
+          ['Model', 'FI-SUB8CS'],
+          ['System Type', '8" In-Ceiling Subwoofer'],
+          ['Driver', '1 × 8" woofer'],
+          ['Nominal Impedance', '8 Ω'],
+          ['Rated Power', '150 W (8 Ω)'],
+          ['Peak Power', '300 W'],
+          ['Effective Frequency Range', '40 Hz – 1 kHz'],
+          ['Sensitivity (1 W / 1 m)', '90 dB'],
+          ['Grille', 'Etched metal mesh, at least 10 × N42 magnets with metal clips'],
+          ['Rear Shell', 'Steel'],
+          ['Mounting Clips', 'Zinc alloy'],
+          ['Terminal', 'Front-mounted Phoenix terminal'],
+          ['Safety Devices', 'Reinforced driver fixing, steel safety rope (back can), safety rope (grille)'],
+          ['Cutout Diameter', '320 mm'],
+          ['Grille Outside Diameter', '375 mm (max.)'],
+          ['Recessed Depth', '243.2 mm'],
+          ['Overall Height', '258.1 mm'],
+          ['Mounting Thickness', '10 – 50 mm'],
+        ]),
+      },
+    },
+    { slug: 'csub6p', set: { is_active: 0 } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', ...JSON_COLUMNS]);
