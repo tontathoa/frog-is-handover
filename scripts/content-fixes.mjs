@@ -836,6 +836,66 @@ FIXES.push({
   ],
 });
 
+// Partner (WeChat, Gabriel 2026-11-24): all point source speakers carry the black and silver badge of the FP series.
+// SMS4, SMS6, SMS8 and M50 go back to their original photos (the real badge is already black and silver);
+// SMS6(ECO) and SMS6(PRO) are retouched (-bk26). Replaces 2026-11-18-speaker-logo-badges for these products.
+FIXES.push({
+  id: '2026-12-04-point-source-black-silver-badges',
+  products: [
+    { slug: 'fi-sms4-b-w', set: { images: [
+        'uploads/2018/08/FI-SMS4B-1-1.jpg',
+        'uploads/2018/08/FI-SMS4B-2-1.jpg',
+        'uploads/2018/08/FI-SMS4B-3-1.jpg',
+        'uploads/2018/08/FI-SMS4B-4-1.jpg',
+        'uploads/2018/08/FI-SMS4B-5.jpg',
+        'uploads/2018/08/FI-SMS4B-6.jpg',
+      ] } },
+    { slug: 'fi-sms6-b-w', set: { images: [
+        'uploads/products/2026/10/fi-sms6-b-w-1-8ba484.jpg',
+        'uploads/products/2026/10/fi-sms6-b-w-2-28a429.jpg',
+        'uploads/2024/03/FI-SMS6-3.jpg',
+        'uploads/2024/03/FI-SMS6-4.jpg',
+        'uploads/2024/03/FI-SMS6-5.jpg',
+        'uploads/2024/03/FI-SMS6-6.jpg',
+      ] } },
+    { slug: 'fi-sms6eco', set: { images: [
+        'uploads/products/2026/10/fi-sms6eco-1-16e9f3-bk26.jpg',
+        'uploads/products/2026/10/fi-sms6eco-2-dc52de-bk26.jpg',
+        'uploads/products/2026/10/fi-sms6eco-3-5a5075.jpg',
+        'uploads/products/2026/10/fi-sms6eco-4-787755.jpg',
+        'uploads/products/2026/10/fi-sms6eco-5-d50250-bk26.jpg',
+        'uploads/2026/08/FI-SMS6ECO-06-bk26.jpg',
+        'uploads/2026/08/FI-SMS6ECO-07.jpg',
+        'uploads/2026/08/FI-SMS6ECO-08.jpg',
+      ] } },
+    { slug: 'fi-sms6pro', set: { images: [
+        'uploads/products/2026/10/fi-sms6pro-1-68b0dd-bk26.jpg',
+        'uploads/2025/09/FI-SMS6PRO-2-bk26.jpg',
+        'uploads/products/2026/10/fi-sms6pro-3-08eff9-bk26.jpg',
+        'uploads/2025/09/FI-SMS6PRO-4-bk26.jpg',
+        'uploads/products/2026/10/fi-sms6pro-5-72ec93-bk26.jpg',
+      ] } },
+    { slug: 'fi-sms8-b-w', set: { images: [
+        'uploads/products/2026/11/fi-sms8-b-w-1-8bb9cf.jpg',
+        'uploads/products/2026/11/fi-sms8-b-w-2-c34961.jpg',
+        'uploads/products/2026/11/fi-sms8-b-w-3-ff4fde.jpg',
+        'uploads/products/2026/11/fi-sms8-b-w-4-444067.jpg',
+      ] } },
+    { slug: 'fi-m50', set: { images: [
+        'uploads/products/2026/10/fi-m50-1-5b3459.jpg',
+        'uploads/products/2026/10/fi-m50-2-601d15.jpg',
+        'uploads/2024/06/FI-M50-3.jpg',
+        'uploads/products/2026/10/fi-m50-4-7c0367.jpg',
+      ] } },
+  ],
+});
+
+// Partner (WeChat, Gabriel 2026-11-29): the USB microphone leaves the Frog-is range (hidden, kept in the admin).
+FIXES.push({
+  id: '2026-12-04-hide-fi-urm500',
+  products: [{ slug: 'fi-urm500', set: { is_active: 0 } }],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', ...JSON_COLUMNS]);

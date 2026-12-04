@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       { source: '/product/fi-cc8', destination: '/collection/point-source-speakers/', permanent: true },
       // discontinued, replaced by the FI-SUB8CS
       { source: '/product/csub6p', destination: '/product/fi-sub8cs/', permanent: true },
+      // no longer in the range
+      { source: '/product/fi-urm500', destination: '/collection/microphones-headphones/', permanent: true },
       // WordPress left this bracket with its post id as slug
       { source: '/product/22827', destination: '/product/fs-bracket1/', permanent: true },
     ];
