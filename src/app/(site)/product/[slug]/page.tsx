@@ -10,6 +10,7 @@ import { excerpt, fileSizeLabel, mediaUrl, rich } from '@/lib/format';
 import { lineLabel } from '@/lib/lines';
 import { fileSize, productShot } from '@/lib/media';
 import { pageMeta } from '@/lib/meta';
+import { productName } from '@/lib/series';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(decode((await params).slug));
   if (!product) return {};
   return pageMeta({
-    title: product.subtitle ? `${product.title} — ${product.subtitle}` : product.title,
+    title: product.subtitle ? `${productName(product)} — ${product.subtitle}` : productName(product),
     description: excerpt(product.description || product.subtitle, 170),
     path: `/product/${encodeURIComponent(product.slug)}/`,
     image: product.images[0],
@@ -44,7 +45,8 @@ export default async function ProductPage({ params }: Props) {
   const siblings = collection ? await getProducts(collection.slug) : [];
   const related = siblings.filter((p) => p.slug !== product.slug);
   const specs = product.specs.filter((section) => section.rows.length > 0);
-  const enquiry = `/contact/?product=${encodeURIComponent(product.title)}`;
+  const name = productName(product);
+  const enquiry = `/contact/?product=${encodeURIComponent(name)}`;
   // No Product structured data: Google rejects it without a price (offers) or reviews, and products have neither.
 
   return (
@@ -52,7 +54,7 @@ export default async function ProductPage({ params }: Props) {
       <Crumbs
         trail={[
           ...(collection ? [{ label: collection.short, href: `/collection/${collection.slug}/` }] : []),
-          { label: product.title },
+          { label: name },
         ]}
       >
         {product.files.map((file) => (
@@ -69,19 +71,14 @@ export default async function ProductPage({ params }: Props) {
       </Crumbs>
 
       <article className="pdp">
-        <Gallery images={product.images.map((image) => productShot(image))} title={product.title} />
+        <Gallery images={product.images.map((image) => productShot(image))} title={name} />
 
         <div className="pdp__info">
           <p className="label">
             {collection?.name ?? 'Product'}
             {product.line && <span className={`pdp__line pdp__line--${product.line}`}>{lineLabel(product.line)}</span>}
           </p>
-          {product.series && (
-            <p className="pdp__series">
-              {product.series} <span>series</span>
-            </p>
-          )}
-          <h1 className="pdp__title">{product.title}</h1>
+          <h1 className="pdp__title">{name}</h1>
           {product.subtitle && <p className="pdp__sub">{product.subtitle}</p>}
           {product.description && <div className="prose" dangerouslySetInnerHTML={{ __html: rich(product.description) }} />}
 
@@ -155,7 +152,7 @@ export default async function ProductPage({ params }: Props) {
                     <span className="dl__kind">{(file.file.split('.').pop() ?? '').toUpperCase().slice(0, 4)}</span>
                     <span className="dl__name">{file.label}</span>
                     <span className="dl__meta">
-                      {product.title}
+                      {name}
                       {size && ` · ${size}`}
                     </span>
                   </a>

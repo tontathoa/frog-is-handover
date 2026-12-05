@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ProductCard from './ProductCard';
 import ProductFilter from './ProductFilter';
 import { mediaUrl } from '@/lib/format';
+import { productName } from '@/lib/series';
 import type { Collection, Product, ProductLine } from '@/lib/types';
 
 type Props = {
@@ -19,7 +20,7 @@ export default function ProductListing({ current, collections, products, line }:
     const collection = bySlug.get(product.collection ?? '');
     return {
       key: product.slug,
-      text: `${product.title} ${product.subtitle} ${collection?.name ?? ''}`.toLowerCase(),
+      text: `${productName(product)} ${product.subtitle} ${collection?.name ?? ''}`.toLowerCase(),
       line: product.line,
       node: <ProductCard product={product} label={collection?.short} heading="h2" />,
     };

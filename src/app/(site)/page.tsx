@@ -11,6 +11,7 @@ import { mediaUrl, plain } from '@/lib/format';
 import { lineHref, PRODUCT_LINES } from '@/lib/lines';
 import { productShot } from '@/lib/media';
 import { pageMeta } from '@/lib/meta';
+import { productName } from '@/lib/series';
 
 export const metadata = pageMeta({ title: `${site.name} — ${site.tagline}`, absoluteTitle: true, path: '/' });
 
@@ -103,10 +104,10 @@ export default async function HomePage() {
               {featured.map((p) => (
                 <Link key={p.slug} className="tile" href={`/product/${encodeURIComponent(p.slug)}/`}>
                   <div className="tile__media">
-                    {p.images[0] && <Image src={productShot(p.images[0])} alt={p.title} fill sizes="(max-width: 640px) 100vw, 50vw" />}
+                    {p.images[0] && <Image src={productShot(p.images[0])} alt={productName(p)} fill sizes="(max-width: 640px) 100vw, 50vw" />}
                   </div>
                   <div className="tile__content">
-                    <h3 className="tile__title">{p.title}</h3>
+                    <h3 className="tile__title">{productName(p)}</h3>
                     <p className="tile__text">{p.subtitle}</p>
                     <span className="btn btn--dark btn--wide">Find out more!</span>
                   </div>

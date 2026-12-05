@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { excerpt } from '@/lib/format';
 import { lineLabel } from '@/lib/lines';
 import { productShot } from '@/lib/media';
+import { productName } from '@/lib/series';
 import type { Product } from '@/lib/types';
 
 type Props = {
@@ -21,7 +22,7 @@ export default function ProductCard({ product, label = 'Product', heading: Headi
         {image && (
           <Image
             src={image}
-            alt={product.title}
+            alt={productName(product)}
             fill
             sizes={compact ? '(max-width: 640px) 72vw, (max-width: 1100px) 33vw, 25vw' : '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw'}
           />
@@ -37,8 +38,7 @@ export default function ProductCard({ product, label = 'Product', heading: Headi
             FROG-IS
           </span>
         </div>
-        {product.series && <span className="pcard__series">{product.series}</span>}
-        <Heading className="pcard__title">{product.title}</Heading>
+        <Heading className="pcard__title">{productName(product)}</Heading>
         <p className="pcard__sub">{product.subtitle}</p>
         {!compact && product.description && <p className="pcard__desc">{excerpt(product.description, 210)}</p>}
       </div>
