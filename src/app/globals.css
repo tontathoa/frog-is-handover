@@ -1,4 +1,4 @@
-/* Frog-is — monochrome, wide-grotesque layout with a single green accent. */
+/* Frog-is â€” monochrome, wide-grotesque layout with a single green accent. */
 
 /* Archivo (SIL OFL), self-hosted variable font: weight 100-900, width 62-125%. */
 @font-face {
@@ -450,6 +450,21 @@ a.banner:hover > img { transform: scale(1.03); }
 .cstrip__item.is-active .cstrip__icon--all, .cstrip__item:hover .cstrip__icon--all { color: var(--green-ink); }
 .cstrip__name { font-size: 12px; line-height: 1.25; }
 .cstrip__item.is-active .cstrip__name { font-weight: 500; }
+
+/* series sub menu under the collection strip: text tabs, the chosen one underlined in green */
+.seriesnav {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px;
+  margin: 0 auto 26px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.seriesnav__btn {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--text-2); cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.seriesnav__btn span { font-size: 11px; font-weight: 400; color: var(--mute); }
+.seriesnav__btn:hover { color: var(--black); }
+.seriesnav__btn.is-active { color: var(--black); border-bottom-color: var(--green); }
 
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .toolbar__count { font-size: 13px; text-transform: uppercase; color: var(--text-2); padding-left: 4px; }
