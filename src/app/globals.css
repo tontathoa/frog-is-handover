@@ -266,6 +266,7 @@ a:hover .tile__content .btn, a:hover .banner__content .btn, a:hover .dcard__body
 .section__title { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; font-stretch: var(--wide); line-height: 1.1; }
 
 .page-head { max-width: var(--max); margin: 0 auto; padding: clamp(26px, 3.4vw, 44px) 16px 10px; text-align: center; }
+.page-head--listing { padding-top: clamp(18px, 2.2vw, 30px); } /* under the collection strip */
 .page-head--tall { padding-block: clamp(72px, 12vw, 160px); }
 .page-head__lead { max-width: 720px; margin: 16px auto 0; font-size: clamp(16px, 1.5vw, 21px); color: var(--text-2); }
 .page-head__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: 28px; }
@@ -431,7 +432,7 @@ a.banner:hover > img { transform: scale(1.03); }
 .pcard--compact .pcard__sub { font-size: 14px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
 /* collection strip */
-.cstrip { max-width: var(--max); margin: 14px auto 6px; padding: 0 var(--gutter); }
+.cstrip { max-width: var(--max); margin: 22px auto 0; padding: 0 var(--gutter); }
 .cstrip__track { display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
 .cstrip__track::-webkit-scrollbar { display: none; }
 .cstrip__item {

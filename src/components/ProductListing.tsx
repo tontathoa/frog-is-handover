@@ -29,10 +29,6 @@ export default function ProductListing({ current, collections, products, line }:
 
   return (
     <>
-      <div className="page-head">
-        <h1 className="display">{current?.name ?? 'Products'}</h1>
-      </div>
-
       <nav className="cstrip" aria-label="Collections">
         <div className="cstrip__track">
           <Link className={`cstrip__item${current ? '' : ' is-active'}`} href="/products/" aria-current={current ? undefined : 'page'}>
@@ -68,6 +64,10 @@ export default function ProductListing({ current, collections, products, line }:
           })}
         </div>
       </nav>
+
+      <div className="page-head page-head--listing">
+        <h1 className="display">{current?.name ?? 'Products'}</h1>
+      </div>
 
       <section className="section section--narrow">
         <ProductFilter key={line ?? 'all'} entries={entries} initialLine={line} syncUrl={!current} />
