@@ -171,39 +171,41 @@ export default function Header({ name, tagline, nav, collections }: Props) {
           )}
         </nav>
 
-        <Link className="site-header__claim" href="/about-us/" onClick={closeAll}>
-          {tagline}
-        </Link>
-
-        <button
-          className="icon-btn"
-          type="button"
-          aria-label="Search"
-          aria-expanded={searchOpen}
-          onClick={() => {
-            setDrawerOpen(false);
-            setSearchOpen((open) => !open);
-          }}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <path d="M13.5 13.5L19 19" stroke="currentColor" strokeWidth="1.4" />
-          </svg>
-        </button>
-        <button
-          className="icon-btn site-header__burger"
-          type="button"
-          aria-label="Menu"
-          aria-expanded={drawerOpen}
-          onClick={() => {
-            setSearchOpen(false);
-            setDrawerOpen((open) => !open);
-          }}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="site-header__end">
+          <Link className="site-header__claim" href="/about-us/" onClick={closeAll}>
+            {tagline}
+          </Link>
+  
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label="Search"
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setDrawerOpen(false);
+              setSearchOpen((open) => !open);
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M13.5 13.5L19 19" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
+          </button>
+          <button
+            className="icon-btn site-header__burger"
+            type="button"
+            aria-label="Menu"
+            aria-expanded={drawerOpen}
+            onClick={() => {
+              setSearchOpen(false);
+              setDrawerOpen((open) => !open);
+            }}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       {searchOpen && (
