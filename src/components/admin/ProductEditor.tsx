@@ -20,6 +20,7 @@ type Form = {
   isActive: boolean;
   isNew: boolean;
   line: ProductLine | null;
+  series: string | null;
   description: string;
   images: string[];
   features: string[];
@@ -38,6 +39,7 @@ const EMPTY: Form = {
   isActive: true,
   isNew: false,
   line: null,
+  series: null,
   description: '',
   images: [],
   features: [],
@@ -207,6 +209,9 @@ export default function ProductEditor({ id }: { id: number | null }) {
                 ))}
               </select>
             </Field>
+            <Field label="Series" hint="Line name shown with the product, e.g. TORO or PIPA Slim. Leave empty for accessories.">
+              <input className="adm-input" maxLength={40} value={form.series ?? ''} onChange={(event) => set('series', event.target.value || null)} />
+            </Field>
             <div className="adm-group">
               <label className="adm-label" htmlFor="product-slug">
                 Slug (URL)
@@ -240,7 +245,7 @@ export default function ProductEditor({ id }: { id: number | null }) {
               </div>
             </div>
           </div>
-          {saveBar(['title', 'slug', 'subtitle', 'collectionId', 'line', 'sortOrder', 'isActive', 'isNew'], isNew ? '💾 Create product' : '💾 Save changes')}
+          {saveBar(['title', 'slug', 'subtitle', 'collectionId', 'line', 'series', 'sortOrder', 'isActive', 'isNew'], isNew ? '💾 Create product' : '💾 Save changes')}
         </div>
       )}
 

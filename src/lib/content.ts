@@ -40,6 +40,7 @@ export function toProduct(row: Row): Product {
     collection: (row.collection_slug as string | null) ?? null,
     isNew: Boolean(row.is_new),
     line: isProductLine(row.product_line) ? row.product_line : null,
+    series: row.series ? String(row.series) : null,
     isActive: Boolean(row.is_active),
     sortOrder: Number(row.sort_order),
     createdAt: String(row.created_at),
@@ -198,7 +199,7 @@ export async function searchSite(input: string): Promise<{ products: Product[]; 
       product,
       index,
       points: score([
-        [4, `${product.title} ${product.slug}`.toLowerCase()],
+        [4, `${product.title} ${product.slug} ${product.series ?? ''}`.toLowerCase()],
         [2, product.subtitle.toLowerCase()],
         [1, plain(product.description).toLowerCase()],
       ]),

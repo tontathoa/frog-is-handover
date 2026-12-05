@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS products (
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   is_new TINYINT(1) NOT NULL DEFAULT 0,
   product_line VARCHAR(20) NULL,   -- 'installation' | 'performance' | NULL (shared by both lines)
+  series VARCHAR(40) NULL,         -- line name the product belongs to, e.g. 'TORO' or 'PIPA Slim'; NULL = none
   sort_order INT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

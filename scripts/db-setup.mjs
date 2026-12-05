@@ -22,6 +22,13 @@ if (hasLine.length === 0) {
   await db.query('ALTER TABLE products ADD COLUMN product_line VARCHAR(20) NULL AFTER is_new');
   console.log('Added products.product_line.');
 }
+const [hasSeries] = await db.query(
+  "SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'products' AND column_name = 'series'",
+);
+if (hasSeries.length === 0) {
+  await db.query('ALTER TABLE products ADD COLUMN series VARCHAR(40) NULL AFTER product_line');
+  console.log('Added products.series.');
+}
 const [tables] = await db.query('SHOW TABLES');
 await db.end();
 

@@ -37,6 +37,7 @@ export default function ProductCard({ product, label = 'Product', heading: Headi
             FROG-IS
           </span>
         </div>
+        {product.series && <span className="pcard__series">{product.series}</span>}
         <Heading className="pcard__title">{product.title}</Heading>
         <p className="pcard__sub">{product.subtitle}</p>
         {!compact && product.description && <p className="pcard__desc">{excerpt(product.description, 210)}</p>}

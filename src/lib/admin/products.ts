@@ -159,8 +159,8 @@ export const products = {
     if (!title) throw badRequest('Please enter a product name');
     const slug = await uniqueSlug(body.slug, title);
     const result = await execute(
-      `INSERT INTO products (collection_id, slug, title, subtitle, description, images, files, features, applications, specs, is_active, is_new, product_line, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO products (collection_id, slug, title, subtitle, description, images, files, features, applications, specs, is_active, is_new, product_line, series, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         await collectionId(body.collectionId),
         slug,
@@ -175,6 +175,7 @@ export const products = {
         body.isActive === undefined ? 1 : flag(body.isActive),
         flag(body.isNew),
         productLine(body.line),
+        str(body.series, 40) || null,
         int(body.sortOrder),
       ],
     );
@@ -210,6 +211,7 @@ export const products = {
     if ('isActive' in body) assign('is_active', flag(body.isActive));
     if ('isNew' in body) assign('is_new', flag(body.isNew));
     if ('line' in body) assign('product_line', productLine(body.line));
+    if ('series' in body) assign('series', str(body.series, 40) || null);
     if ('sortOrder' in body) assign('sort_order', int(body.sortOrder));
 
     if (set.length === 0) throw badRequest('No changes to save');

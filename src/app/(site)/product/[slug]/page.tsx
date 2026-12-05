@@ -76,6 +76,11 @@ export default async function ProductPage({ params }: Props) {
             {collection?.name ?? 'Product'}
             {product.line && <span className={`pdp__line pdp__line--${product.line}`}>{lineLabel(product.line)}</span>}
           </p>
+          {product.series && (
+            <p className="pdp__series">
+              {product.series} <span>series</span>
+            </p>
+          )}
           <h1 className="pdp__title">{product.title}</h1>
           {product.subtitle && <p className="pdp__sub">{product.subtitle}</p>}
           {product.description && <div className="prose" dangerouslySetInnerHTML={{ __html: rich(product.description) }} />}

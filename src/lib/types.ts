@@ -22,6 +22,8 @@ export type Product = {
   isNew: boolean;
   /** Installation, Performance or Portable; null = shared (accessories). */
   line: ProductLine | null;
+  /** Line name the product belongs to (e.g. "TORO", "PIPA Slim"); null = none (accessories). */
+  series: string | null;
   isActive: boolean;
   sortOrder: number;
   createdAt: string;
