@@ -896,6 +896,24 @@ FIXES.push({
   products: [{ slug: 'fi-urm500', set: { is_active: 0 } }],
 });
 
+// FI-SMS6(ECO): the oval badge becomes a rectangular FP-series plate (black, silver logo), as wide as the oval
+// and in its plane (user, 2026-12-05). Replaces the -bk26 oval photos of 2026-12-04-point-source-black-silver-badges.
+FIXES.push({
+  id: '2026-12-05-sms6eco-fp-rectangular-badge',
+  products: [
+    { slug: 'fi-sms6eco', set: { images: [
+        'uploads/products/2026/10/fi-sms6eco-1-16e9f3-fp26.jpg',
+        'uploads/products/2026/10/fi-sms6eco-2-dc52de-fp26.jpg',
+        'uploads/products/2026/10/fi-sms6eco-3-5a5075.jpg',
+        'uploads/products/2026/10/fi-sms6eco-4-787755.jpg',
+        'uploads/products/2026/10/fi-sms6eco-5-d50250-fp26.jpg',
+        'uploads/2026/08/FI-SMS6ECO-06-fp26.jpg',
+        'uploads/2026/08/FI-SMS6ECO-07.jpg',
+        'uploads/2026/08/FI-SMS6ECO-08.jpg',
+      ] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', ...JSON_COLUMNS]);
