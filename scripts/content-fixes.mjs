@@ -1094,6 +1094,102 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: every product thumbnail shows the product straight on. The straight front photo moves to the front
+// of each product's photos (the rest keep their order). Picked by eye from contact sheets; products with only angled
+// photos (FS12, FS15, the FS-SUB12/15 bases, brackets, FI-AK, FI-ANG) are unchanged.
+FIXES.push({
+  id: '2026-12-06-front-view-thumbnails',
+  products: [
+    { slug: 'fi-ct4ip', frontImage: 'uploads/products/2026/10/fi-ct4ip-2-94ae51.jpg' },
+    { slug: 'fi-ct5', frontImage: 'uploads/products/2026/10/fi-ct5-2-36508d.jpg' },
+    { slug: 'fi-ct6ip', frontImage: 'uploads/products/2026/10/fi-ct6ip-2-838503.jpg' },
+    { slug: 'fi-cb8', frontImage: 'uploads/products/2026/11/fi-cb8-2-feec9a.jpg' },
+    { slug: 'fi-cb10', frontImage: 'uploads/products/2026/10/fi-cb10-2-8a278b.jpg' },
+    { slug: 'fi-gs6dx', frontImage: 'uploads/products/2026/11/fi-gs6dx-2-9679c4.jpg' },
+    { slug: 'fa-x4t', frontImage: 'uploads/products/2026/10/fa-x4t-2-ed4831.jpg' },
+    { slug: 'fa-2x6t', frontImage: 'uploads/2023/08/FA-2X6T-c-lg26.jpg' },
+    { slug: 'fa-2x8a', frontImage: 'uploads/products/2026/10/fa-2x8a-2-3f26c5.jpg' },
+    { slug: 'fa-2x8tp', frontImage: 'uploads/products/2026/10/fa-2x8tp-2-c5aab9.jpg' },
+    { slug: 'fa-2x10s', frontImage: 'uploads/2023/08/FA-2X10S-3-1-lg26.jpg' },
+    { slug: 'fa-3x10t', frontImage: 'uploads/products/2026/10/fa-3x10t-2-8de26e.jpg' },
+    { slug: 'fi-cs2w', frontImage: 'uploads/products/2026/10/fi-cs2w-2-963bb7.jpg' },
+    { slug: 'fi-cs3', frontImage: 'uploads/products/2026/10/fi-cs3-3-1f2028.jpg' },
+    { slug: 'fi-cs4w', frontImage: 'uploads/products/2026/10/fi-cs4w-3-7ab341.jpg' },
+    { slug: 'fi-cs5w', frontImage: 'uploads/2025/11/FI-CS5W-3.jpg' },
+    { slug: 'fi-cs6w', frontImage: 'uploads/products/2026/10/fi-cs6w-3-507655.jpg' },
+    { slug: 'fi-cs6d', frontImage: 'uploads/products/2026/10/fi-cs6d-2-dfad7d.jpg' },
+    { slug: 'fi-cs8w', frontImage: 'uploads/products/2026/10/fi-cs8w-3-2c5a62.jpg' },
+    { slug: 'fi-cs8d', frontImage: 'uploads/products/2026/10/fi-cs8d-2-0d2535.jpg' },
+    { slug: 'sub6p', frontImage: 'uploads/2020/06/FI-SUB6P-2-2.jpg' },
+    { slug: 'fi-sub8cs', frontImage: 'uploads/products/2026/12/fi-sub8cs-2-ab0487.jpg' },
+    { slug: 'fi-sub10p', frontImage: 'uploads/products/2026/11/fi-sub10p-2-7f9955.jpg' },
+    { slug: 'fi-sub10a', frontImage: 'uploads/products/2026/11/fi-sub10a-2-2740b3.jpg' },
+    { slug: 'fi-sub10u', frontImage: 'uploads/products/2026/11/fi-sub10u-2-e0cb05.jpg' },
+    { slug: 'fi-sub12ip', frontImage: 'uploads/products/2026/10/fi-sub12ip-2-4fb255.jpg' },
+    { slug: 'fi-sub12p', frontImage: 'uploads/products/2026/11/fi-sub12p-2-818128.jpg' },
+    { slug: 'fi-sub12a', frontImage: 'uploads/products/2026/11/fi-sub12a-2-63a017.jpg' },
+    { slug: 'fi-sub15u', frontImage: 'uploads/products/2026/10/fi-sub15u-2-9b12a9.jpg' },
+    { slug: 'fi-sub18a', frontImage: 'uploads/2025/09/FI-SUB18A-2.jpg' },
+    { slug: 'fa-sub18x2p', frontImage: 'uploads/products/2026/10/fa-sub18x2p-2-2b557b.jpg' },
+    { slug: 'fi-sub21p', frontImage: 'uploads/2023/09/FI-SUB21P-2-1.jpg' },
+    { slug: 'fi-mc100', frontImage: 'uploads/2023/09/FI-MC100-3.jpg' },
+    { slug: 'fi-eh300', frontImage: 'uploads/products/2026/10/fi-eh300-3-607bd4.jpg' },
+    { slug: 'fi-wp2hl', frontImage: 'uploads/2024/05/FI-WP2HL-3.jpg' },
+    { slug: 'fi-wp2v', frontImage: 'uploads/2018/09/FI-WP2V-3.jpg' },
+    { slug: 'fi-wp2v100', frontImage: 'uploads/2024/01/FI-WP2V100-3.jpg' },
+  ],
+});
+
+// Partner data via the user (2026-12-06): FI-SUB8CS weight and its four-layer grille protection. The data sheet PDF
+// (same file) was rebuilt with them. Colour is still left out.
+FIXES.push({
+  id: '2026-12-06-fi-sub8cs-weight-protection',
+  products: [
+    {
+      slug: 'fi-sub8cs',
+      set: {
+        description: paragraphs(
+          'The FI-SUB8CS is an 8-inch in-ceiling subwoofer built to extend the low end of distributed ceiling systems without complicating the installation. A single 8-inch woofer delivers 150 W continuous and 300 W peak at 8 Ω, with 90 dB (1 W / 1 m) sensitivity and an effective range of 40 Hz to 1 kHz, for high sound pressure levels and wide dynamics with background music, paging and multimedia programmes.',
+          'The grille is protected in four layers: it is held by 10 strong magnets, tied to the unit by a nylon safety rope, locked by 4 zinc-alloy clips and secured by a steel-wire safety rope. It still comes off without tools for fast access to the driver and wiring.',
+          'The front-mounted Phoenix terminal keeps all connections at the front of the unit, so cables can be connected and tested before the loudspeaker is lifted into the ceiling.',
+        ),
+        features: [
+          '8" Woofer, 150 W: Single 8" low-frequency driver, 8 Ω nominal impedance, 300 W peak power.',
+          'Deep Low-Frequency Range: Effective range 40 Hz – 1 kHz with 90 dB (1 W / 1 m) sensitivity.',
+          'High SPL & Wide Dynamics: High output and dynamic response for background music, paging and multimedia playback.',
+          'Front-Terminal Design: Front-mounted Phoenix terminal keeps the wiring accessible during commissioning.',
+          'Four-Layer Grille Protection: 10 strong magnets, a nylon safety rope, 4 zinc-alloy locking clips and a steel-wire safety rope.',
+          'Tool-Free Grille: The magnetic grille comes off without tools for fast access to the driver and wiring.',
+          'Etched Metal Grille: Metal mesh grille with a clean, low-profile architectural finish.',
+          'Steel Back Can: Steel rear enclosure for structural rigidity and stable acoustic performance.',
+        ],
+        specs: table([
+          ['Model', 'FI-SUB8CS'],
+          ['System Type', '8" In-Ceiling Subwoofer'],
+          ['Driver', '1 × 8" woofer'],
+          ['Nominal Impedance', '8 Ω'],
+          ['Rated Power', '150 W (8 Ω)'],
+          ['Peak Power', '300 W'],
+          ['Effective Frequency Range', '40 Hz – 1 kHz'],
+          ['Sensitivity (1 W / 1 m)', '90 dB'],
+          ['Grille', 'Etched metal mesh, held by 10 strong magnets'],
+          ['Grille Protection', 'Four layers: 10 magnets, nylon safety rope, 4 zinc-alloy locking clips, 1 steel-wire safety rope'],
+          ['Rear Shell', 'Steel'],
+          ['Mounting Clips', 'Zinc alloy'],
+          ['Terminal', 'Front-mounted Phoenix terminal'],
+          ['Cutout Diameter', '320 mm'],
+          ['Grille Outside Diameter', '375 mm (max.)'],
+          ['Recessed Depth', '243.2 mm'],
+          ['Overall Height', '258.1 mm'],
+          ['Mounting Thickness', '10 – 50 mm'],
+          ['Net Weight', '5.95 kg'],
+          ['Gross Weight', '6.45 kg'],
+        ]),
+      },
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
@@ -1128,8 +1224,20 @@ try {
       );
       notes.push(`post ${post.slug}`);
     }
-    for (const { slug, newSlug, set = {}, replace = [], create, collection: moveTo } of fix.products ?? []) {
-      let [[row]] = await db.query('SELECT id FROM products WHERE slug = ?', [slug]);
+    for (const { slug, newSlug, set = {}, replace = [], create, collection: moveTo, frontImage } of fix.products ?? []) {
+      let [[row]] = await db.query('SELECT id, images FROM products WHERE slug = ?', [slug]);
+      if (frontImage) {
+        // Move one of the product's own photos to the front (the card thumbnail); left alone if it is no longer there.
+        const images = row ? JSON.parse(row.images || '[]') : [];
+        if (!images.includes(frontImage)) {
+          notes.push(`${slug}: ${frontImage} not found, skipped`);
+          continue;
+        }
+        const ordered = [frontImage, ...images.filter((image) => image !== frontImage)];
+        await db.query('UPDATE products SET images = ?, updated_at = NOW() WHERE id = ?', [JSON.stringify(ordered), row.id]);
+        notes.push(slug);
+        continue;
+      }
       if (create) {
         // A new product: left alone if it already exists (e.g. added in the admin meanwhile).
         if (row) {
