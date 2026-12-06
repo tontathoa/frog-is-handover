@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '../globals.css';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import Tracking from '@/components/Tracking';
 import { site } from '@/config/site';
 import { getCollections, getContactInfo, getSocials } from '@/lib/content';
 import { mediaUrl } from '@/lib/format';
@@ -75,6 +76,7 @@ fbq('track', 'PageView');`}
         }))}
       />
       <main id="main">{children}</main>
+      <Tracking />
       <Footer collections={collections} info={info} socials={socials} />
     </>
   );

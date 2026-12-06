@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useActionState, useEffect, useRef } from 'react';
 import { sendMessage, type FormState } from '@/app/actions';
+import { track } from '@/lib/track';
 
 const initial: FormState = { status: 'idle' };
 
@@ -15,6 +16,12 @@ export default function ContactForm() {
   useEffect(() => {
     mounted.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (state.status === 'ok' && state.stored) {
+      track('generate_lead', { form: 'contact', product }, { name: 'Lead', params: { content_name: product || 'Contact form' } });
+    }
+  }, [state, product]);
 
   if (state.status === 'ok') {
     return (

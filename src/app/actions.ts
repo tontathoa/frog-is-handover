@@ -8,6 +8,8 @@ export type FormState = {
   message?: string;
   errors?: Record<string, string>;
   values?: Record<string, string>;
+  /** Set only when a real submission was stored, so bots answered with a fake success are not counted as conversions. */
+  stored?: boolean;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -74,7 +76,7 @@ export async function sendMessage(_previous: FormState, data: FormData): Promise
     console.error('contact form: could not store message', error);
     return { status: 'error', message: 'Your message could not be sent. Please email us directly.', values };
   }
-  return { status: 'ok' };
+  return { status: 'ok', stored: true };
 }
 
 export async function subscribe(_previous: FormState, data: FormData): Promise<FormState> {
@@ -95,5 +97,5 @@ export async function subscribe(_previous: FormState, data: FormData): Promise<F
     console.error('newsletter: could not store subscriber', error);
     return { status: 'error', message: 'Something went wrong. Please try again later.', values: { email } };
   }
-  return { status: 'ok' };
+  return { status: 'ok', stored: true };
 }

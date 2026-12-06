@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from 'react';
 import { subscribe, type FormState } from '@/app/actions';
+import { track } from '@/lib/track';
 
 const initial: FormState = { status: 'idle' };
 
@@ -13,6 +14,12 @@ export default function NewsletterForm() {
   useEffect(() => {
     mounted.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (state.status === 'ok' && state.stored) {
+      track('sign_up', { method: 'newsletter' }, { name: 'NewsletterSignup', custom: true });
+    }
+  }, [state]);
 
   if (state.status === 'ok') {
     return (
