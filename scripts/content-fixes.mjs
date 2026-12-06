@@ -1155,6 +1155,56 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: new FI-AMP2600 from the partner's data sheet and photos (Downloads/FI-AMP2600). Listed with the
+// two-channel ANURA amplifiers, between FI-AMP300X2V and FI-AMP500X2 (same sort_order as FI-AMP300X2V, later id).
+FIXES.push({
+  id: '2026-12-06-fi-amp2600',
+  products: [
+    {
+      slug: 'fi-amp2600',
+      create: { collection: 'amplifier-mixer', product_line: 'performance', sort_order: 6, is_new: 1 },
+      set: {
+        title: 'FI-AMP2600',
+        series: 'ANURA',
+        subtitle: 'Compact 2-channel power amplifier, 2 x 600 W at 4 Ω, half-rack width',
+        images: [
+          'uploads/products/2026/12/fi-amp2600-1-0dd149.jpg',
+          'uploads/products/2026/12/fi-amp2600-2-c21dd7.jpg',
+          'uploads/products/2026/12/fi-amp2600-3-8a013b.jpg',
+          'uploads/products/2026/12/fi-amp2600-4-d9583e.jpg',
+        ],
+        files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-amp2600-data-sheet.pdf' }],
+        description: paragraphs(
+          'The FI-AMP2600 is a two-channel professional power amplifier built on a UPDM (unipolar pulse density modulation), ultra-low-loss amplifier topology. It delivers 2 × 600 W into 4 Ω (2 × 450 W into 8 Ω) from a compact, half-rack-width mini chassis, 222 × 230 × 50 mm and 1.78 kg.',
+          'Per-channel level controls with signal, clip and temperature indicators sit on the front panel; balanced XLR inputs with link switches and speakON outputs are on the rear. A switching power supply with PFC, dynamic loudspeaker energy recovery and bidirectional grounding-noise drainage keep the output clean, while short-circuit, over/undervoltage, over-temperature and pre-overload soft protection safeguard the amplifier and the loudspeakers.',
+        ),
+        features: [
+          '2 x 600 W at 4 Ω / 2 x 450 W at 8 Ω: Two-channel amplifier for medium to large PA and installed systems.',
+          'UPDM Topology: Ultra-low-loss unipolar pulse density modulation for high efficiency and low heat.',
+          'Switching PSU with PFC: Power factor above 0.95 from 500 W.',
+          'Low Noise & High Control: 112 dB(A) S/N, < 0.005 % THD+N, damping factor > 1000, 50 V/µs slew rate.',
+          'Per-Channel Front Controls: Level knob with CLF/level ladder and temperature indicator on each channel.',
+          'Balanced I/O: 2 x XLR balanced inputs with LINK ON/OFF switches; 2 x speakON outputs (1+/1−).',
+          'Full Protection: Overload and short-circuit muting with automatic restart, over/undervoltage cut-off, temperature limiting and shutdown with automatic restart, pre-overload soft protection.',
+          'Compact Mini Chassis: Half-rack-width enclosure for fixed installation and touring.',
+        ],
+        applications: [
+          'Fixed-installation PA',
+          'Touring and rental systems',
+          'Clubs, bars and venues',
+          'Conference rooms, auditoriums and multipurpose halls',
+        ],
+        specs: [
+          { title: 'Output', rows: [['Channels', '2'], ['Rated power', '2 x 600 W at 4 Ω; 2 x 450 W at 8 Ω'], ['Max output voltage / current', '100 V peak / 50 A peak'], ['THD+N', '< 0.005 %'], ['Signal-to-noise ratio', '112 dB (A-weighted)'], ['Frequency response', '20 Hz – 20 kHz, ±0.25 dB'], ['Damping factor', '> 1000'], ['Slew rate', '50 V/µs'], ['DC residual', '< 5 mV']] },
+          { title: 'Input', rows: [['Input impedance', '30 kΩ, balanced'], ['Input sensitivity', '0.775 V']] },
+          { title: 'Connectors', rows: [['Inputs', '2 x XLR balanced, with LINK ON/OFF switch'], ['Outputs', '2 x speakON (1+/1−)']] },
+          { title: 'General', rows: [['Type', 'Compact two-channel power amplifier, half-rack width'], ['Power supply', 'Switching mode with PFC; AC 220–240 V, 50 Hz'], ['Power factor', '> 0.95 above 500 W'], ['Protection', 'Short-circuit / overload, over/undervoltage, over-temperature, pre-overload soft protection'], ['Dimensions (W x D x H)', '222 x 230 x 50 mm'], ['Net weight', '1.78 kg']] },
+        ],
+      },
+    },
+  ],
+});
+
 // Partner data via the user (2026-12-06): FI-SUB8CS weight and its four-layer grille protection. The data sheet PDF
 // (same file) was rebuilt with them. Colour is still left out.
 FIXES.push({
