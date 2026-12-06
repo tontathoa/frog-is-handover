@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import ProductListing from '@/components/ProductListing';
-import { getCollection, getCollections, getProducts } from '@/lib/content';
-import { pageMeta } from '@/lib/meta';
+import CollectionView, { collectionMeta } from '@/components/CollectionView';
+import { getCollection, getCollections } from '@/lib/content';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,18 +11,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = await getCollection((await params).slug);
-  if (!collection) return {};
-  return pageMeta({
-    title: collection.name,
-    description: `Frog-is ${collection.name}: ${collection.productCount} products.`,
-    path: `/collection/${collection.slug}/`,
-  });
+  return collection ? collectionMeta(collection) : {};
 }
 
 export default async function CollectionPage({ params }: Props) {
-  const { slug } = await params;
-  const [collections, collection] = await Promise.all([getCollections(), getCollection(slug)]);
+  const collection = await getCollection((await params).slug);
   if (!collection) notFound();
-  const products = await getProducts(collection.slug);
-  return <ProductListing current={collection} collections={collections} products={products} />;
+  return <CollectionView slug={collection.slug} />;
 }

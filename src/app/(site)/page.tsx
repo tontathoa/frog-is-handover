@@ -5,6 +5,7 @@ import PostCard from '@/components/PostCard';
 import ProductCard from '@/components/ProductCard';
 import Rail from '@/components/Rail';
 import VideoCard from '@/components/VideoCard';
+import JsonLd from '@/components/JsonLd';
 import { site } from '@/config/site';
 import { getAbout, getCollections, getContactInfo, getNewProducts, getPosts, getProducts, getSlides, getSocials, getVideos } from '@/lib/content';
 import { mediaUrl, plain } from '@/lib/format';
@@ -212,7 +213,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
+      <JsonLd data={organization} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: site.name,
+          url: `${site.origin}/`,
+          publisher: { '@type': 'Organization', name: site.name, url: `${site.origin}/` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: { '@type': 'EntryPoint', urlTemplate: `${site.origin}/search/?s={search_term_string}` },
+            'query-input': 'required name=search_term_string',
+          },
+        }}
+      />
     </>
   );
 }

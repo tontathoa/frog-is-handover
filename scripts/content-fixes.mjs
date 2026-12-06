@@ -1407,6 +1407,18 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: the footer and the Organization schema linked Ease Listening's Facebook page and Instagram
+// (an installer in Hong Kong), not Frog-is. The official accounts are facebook.com/frogis.systems and @frogisaudio.
+FIXES.push({
+  id: '2026-12-06-official-social-accounts',
+  settings: {
+    socials: [
+      { network: 'facebook', href: 'https://www.facebook.com/frogis.systems' },
+      { network: 'instagram', href: 'https://www.instagram.com/frogisaudio/' },
+    ],
+  },
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
@@ -1427,6 +1439,13 @@ try {
     if (applied.has(fix.id)) continue;
     await db.beginTransaction();
     const notes = [];
+    for (const [key, value] of Object.entries(fix.settings ?? {})) {   // a site setting (JSON), replaced whole
+      await db.query(
+        'INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
+        [key, JSON.stringify(value)],
+      );
+      notes.push(`setting ${key}`);
+    }
     for (const { slug, published_at: when } of fix.postDates ?? []) {   // move a post's publication time
       await db.query('UPDATE posts SET published_at = ?, updated_at = NOW() WHERE slug = ?', [when, slug]);
       notes.push(`post ${slug} -> ${when}`);

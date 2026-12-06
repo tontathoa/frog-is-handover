@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { copy } from './CopyText';
 import ProductCard from './ProductCard';
 import ProductFilter from './ProductFilter';
 import { mediaUrl } from '@/lib/format';
@@ -11,10 +13,17 @@ type Props = {
   products: Product[];
   /** Line that is switched on when the page opens (/products/<line>/). */
   line?: ProductLine;
+  /** H1 instead of the collection name. */
+  heading?: string;
+  /** Collection copy: the first paragraph stands under the H1, the rest follows the grid. */
+  intro?: string[];
+  /** Sections after the grid (comparison table, questions, related pages). */
+  children?: ReactNode;
 };
 
 /** /products/, /products/<line>/ and /collection/<slug>/: title, collection strip, filterable grid. */
-export default function ProductListing({ current, collections, products, line }: Props) {
+export default function ProductListing({ current, collections, products, line, heading, intro = [], children }: Props) {
+  const [lead, ...more] = intro;
   const bySlug = new Map(collections.map((c) => [c.slug, c]));
   const entries = products.map((product) => {
     const collection = bySlug.get(product.collection ?? '');
@@ -66,12 +75,25 @@ export default function ProductListing({ current, collections, products, line }:
       </nav>
 
       <div className="page-head page-head--listing">
-        <h1 className="display">{current?.name ?? 'Products'}</h1>
+        <h1 className="display">{heading ?? current?.name ?? 'Products'}</h1>
+        {lead && <p className="page-head__lead page-head__lead--copy">{copy(lead)}</p>}
       </div>
 
       <section className="section section--narrow">
         <ProductFilter key={line ?? 'all'} entries={entries} initialLine={line} syncUrl={!current} />
       </section>
+
+      {more.length > 0 && (
+        <section className="section section--narrow">
+          <div className="prose prose--article copy">
+            {more.map((text, i) => (
+              <p key={i}>{copy(text)}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {children}
     </>
   );
 }

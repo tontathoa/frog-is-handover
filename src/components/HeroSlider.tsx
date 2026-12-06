@@ -9,17 +9,29 @@ export type HeroSlide = { image: string; title?: string; text?: string; cta?: st
 export default function HeroSlider({ slides, autoplay = 6500 }: { slides: HeroSlide[]; autoplay?: number }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Autoplay waits for the visitor's first scroll, tap or key press. The browser stops measuring Largest Contentful
+  // Paint at that moment, so a later slide fading in can no longer be counted as the page's LCP (mobile PageSpeed
+  // measured 7–10 s because slide 2 or 3 appeared before the test ended).
+  const [started, setStarted] = useState(false);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
 
   useEffect(() => {
-    if (paused || count < 2 || !autoplay) return;
+    if (started || count < 2 || !autoplay) return;
+    const events = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'] as const;
+    const start = () => setStarted(true);
+    events.forEach((name) => window.addEventListener(name, start, { once: true, passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, start));
+  }, [started, count, autoplay]);
+
+  useEffect(() => {
+    if (!started || paused || count < 2 || !autoplay) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setIndex((i) => (i + 1) % count);
     }, autoplay);
     return () => window.clearInterval(timer);
-  }, [paused, count, autoplay, index]);
+  }, [started, paused, count, autoplay, index]);
 
   const go = (next: number) => setIndex((next + count) % count);
 

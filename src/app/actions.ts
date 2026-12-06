@@ -99,3 +99,59 @@ export async function subscribe(_previous: FormState, data: FormData): Promise<F
   }
   return { status: 'ok', stored: true };
 }
+
+/**
+ * "Request a system design" on the solution pages. Stored with the contact messages (same table, same admin
+ * screen) with the venue, area and budget written at the top of the message, so no new table is needed.
+ */
+export async function requestDesign(_previous: FormState, data: FormData): Promise<FormState> {
+  const values = {
+    name: field(data, 'name', 120),
+    email: field(data, 'email', 190),
+    company: field(data, 'company', 160),
+    phone: field(data, 'phone', 40),
+    venue: field(data, 'venue', 80),
+    area: field(data, 'area', 60),
+    budget: field(data, 'budget', 60),
+    message: field(data, 'message', 5000),
+  };
+
+  const errors: Record<string, string> = {};
+  if (!values.name) errors.name = 'Please enter your name.';
+  if (!EMAIL.test(values.email)) errors.email = 'Please enter a valid email address.';
+  if (!values.area) errors.area = 'Please give the size of the space, even roughly.';
+  if (Object.keys(errors).length > 0) {
+    return { status: 'error', message: 'Please check the highlighted fields.', errors, values };
+  }
+
+  if (looksAutomated(data)) return { status: 'ok' };
+
+  const ip = await clientIp();
+  if (tooMany(`message:${ip}`, 5, 10 * 60 * 1000)) {
+    return { status: 'error', message: 'Too many messages in a short time. Please try again in a few minutes.', values };
+  }
+
+  const message = [
+    'SYSTEM DESIGN REQUEST',
+    `Venue: ${values.venue || '-'}`,
+    `Area / audience: ${values.area}`,
+    `Budget: ${values.budget || '-'}`,
+    '',
+    values.message || '(no details given)',
+  ].join('\n');
+
+  try {
+    await execute('INSERT INTO messages (name, email, company, phone, message, ip) VALUES (?, ?, ?, ?, ?, ?)', [
+      values.name,
+      values.email,
+      values.company,
+      values.phone,
+      message,
+      ip,
+    ]);
+  } catch (error) {
+    console.error('design request: could not store message', error);
+    return { status: 'error', message: 'Your request could not be sent. Please email us directly.', values };
+  }
+  return { status: 'ok', stored: true };
+}
