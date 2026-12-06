@@ -1382,6 +1382,19 @@ FIXES.push({
   ],
 });
 
+// Partner (Gabriel, WeChat 2026-12-06 20:45): the generated FS12/FS15 column front views had a logo far too big and a
+// straight line down the middle of the grille (mirror seam). Column rebuilt without the seam, logo at the FS8IP
+// proportion near the bottom (FS4X3 as reference); approved by the user. Same fix for FS12 / FS15 portable.
+FIXES.push({
+  id: '2026-12-06-fs12-fs15-front-views-v2',
+  products: [
+    { slug: 'fs12-array', set: { images: ['uploads/products/2026/12/fs12-array-front-25e0e8.jpg', 'uploads/2023/08/FS12-Array-lg26.jpg'] } },
+    { slug: 'fs15-array', set: { images: ['uploads/products/2026/12/fs15-array-front-d1cf32.jpg', 'uploads/2023/08/FS12-Array-lg26.jpg'] } },
+    { slug: 'fs12', set: { images: ['uploads/products/2026/12/fs12-front-b55bf7.jpg', 'uploads/2023/08/FS12-lg26.jpg'] } },
+    { slug: 'fs15', set: { images: ['uploads/products/2026/12/fs15-front-4e42cf.jpg', 'uploads/products/2026/10/fs15-1-52816f-lg26.jpg'] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
