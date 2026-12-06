@@ -1269,6 +1269,119 @@ FIXES.push({
   ],
 });
 
+// Partner (Gabriel, WeChat 2026-12-06 16:48-17:13): new FA-2X12TP (data sheet, side photo, grille-removed photo; the
+// front photo is the FA-2X8TP front, as he asked). The grille-removed photo is shared by FA-2X8TP, FA-2X8A and
+// FA-2X12TP only (never FA-3X10T) and goes last in each gallery. The side photo is for FA-2X12TP only.
+// Wireless microphones: the receiver's rear view was the first photo; front first, rear last.
+FIXES.push({
+  id: '2026-12-06-fa-2x12tp-and-mic-photo-order',
+  products: [
+    {
+      slug: 'fa-2x12tp',
+      create: { collection: 'high-performance-array-speaker-systems', product_line: 'performance', sort_order: 5, is_new: 1 },
+      set: {
+        title: 'FA-2X12TP',
+        series: 'GOLIA',
+        subtitle: 'Dual 12-inch Two-Way Four-Driver Line Array Speaker',
+        images: [
+          'uploads/products/2026/10/fa-2x8tp-2-c5aab9.jpg',
+          'uploads/products/2026/12/fa-2x12tp-side-5eca98.jpg',
+          'uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg',
+        ],
+        files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fa-2x12tp-data-sheet.pdf' }],
+        description: paragraphs(
+          'The FA-2X12TP is a passive two-way full-range line array loudspeaker. Two 12-inch ferrite carbon-fibre mid-low-frequency drivers with 75 mm voice coils are arranged in a symmetrical direct-radiating layout that balances low-mid and high-frequency energy. Two 2.5-inch ferrite high-frequency drivers with 65 mm voice coils, loaded by an HF waveguide horn, deliver 108 dB (1 W / 1 m) high-frequency sensitivity with a controlled 100° x 10° coverage pattern and uniform, consistent directivity.',
+          'The symmetrical construction centres the cabinet’s gravity; together with the four-point rigging system (0°–10° adjustable), the loudspeaker installs quickly and safely. The dual-12-inch enclosure is built for outdoor medium-to-large PA main reinforcement, touring, stadiums, theatres, auditoriums and multipurpose halls.',
+        ),
+        features: [
+          'Dual 12" Line Array: Two 12" ferrite carbon-fibre LF drivers plus two 2.5" ferrite HF drivers for high-output full-range performance.',
+          'Symmetrical Direct-Radiating Layout: Balances low-mid and high-frequency energy for an even tonal balance across the coverage area.',
+          'HF Waveguide Horn: 108 dB HF sensitivity with a consistent 100° x 10° directivity pattern.',
+          'High Power & SPL: LF 1200 W / HF 320 W peak; maximum SPL HF 130 / 136 dB, LF 125 / 131 dB.',
+          'Centred-Gravity Cabinet: Symmetrical design with four-point rigging, 0°–10° adjustable, for fast and safe array installation.',
+          'Professional Connectors: Dual NL4MP 4-pin speakON sockets; 2+/2− HF, 1+/1− LF.',
+          'Rugged Black Enclosure: Durable black cabinet for fixed installation and touring.',
+        ],
+        applications: [
+          'Outdoor medium-to-large PA main reinforcement',
+          'Touring main PA',
+          'Stadium main PA',
+          'Theatres, auditoriums and multipurpose halls',
+        ],
+        specs: [
+          { title: 'Acoustic parameters', rows: [['Type', 'Dual 12" two-way, four-driver passive line array loudspeaker'], ['Frequency response', '63 Hz – 18 kHz (±3 dB)'], ['Sensitivity (1 W / 1 m)', 'HF 108 dB / LF 98 dB'], ['Nominal impedance', 'HF 16 Ω / LF 16 Ω'], ['Peak power', 'HF 320 W / LF 1200 W'], ['Maximum SPL', 'HF 130 / 136 dB; LF 125 / 131 dB'], ['Coverage (H x V)', '100° x 10°'], ['LF drivers', '2 x 12" ferrite carbon-fibre cone, 75 mm voice coil'], ['HF drivers', '2 x 2.5" ferrite HF driver, 65 mm voice coil, with HF waveguide horn']] },
+          { title: 'Mechanical', rows: [['Rigging', 'Four-point rigging, 0°–10° adjustable'], ['Connectors', '2 x NL4MP 4-pin speakON; 2+/2− HF, 1+/1− LF'], ['Dimensions (W x D x H)', '796 x 469 x 378 mm'], ['Net weight', '47 kg'], ['Finish', 'Black']] },
+        ],
+      },
+    },
+    { slug: 'fa-2x10s', set: { sort_order: 6 } },
+    { slug: 'fa-3x10t', set: { sort_order: 7 } },
+    {
+      slug: 'fa-2x8tp',
+      set: {
+        images: [
+          'uploads/products/2026/10/fa-2x8tp-2-c5aab9.jpg',
+          'uploads/products/2026/10/fa-2x8tp-1-e9256d.jpg',
+          'uploads/2025/07/FA-3X10TP-4.jpg',
+          'uploads/2025/07/FA-3X10TP-3.jpg',
+          'uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg',
+        ],
+      },
+    },
+    {
+      slug: 'fa-2x8a',
+      set: {
+        images: [
+          'uploads/products/2026/10/fa-2x8a-2-3f26c5.jpg',
+          'uploads/products/2026/10/fa-2x8a-1-a85a0c.jpg',
+          'uploads/2025/07/FA-3X10TP-4.jpg',
+          'uploads/2025/07/FA-3X10TP-3.jpg',
+          'uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg',
+        ],
+      },
+    },
+    {
+      slug: 'fi-wp2hl',
+      set: {
+        images: [
+          'uploads/2024/05/FI-WP2HL.jpg',
+          'uploads/products/2026/10/fi-wp2hl-2-73b24a.jpg',
+          'uploads/products/2026/10/fi-wp2hl-4-2dd237.jpg',
+          'uploads/products/2026/10/fi-wp2hl-5-155928.jpg',
+          'uploads/products/2026/10/fi-wp2hl-6-dc1b77.jpg',
+          'uploads/2024/05/FI-WP2HL-3.jpg',
+        ],
+      },
+    },
+    {
+      slug: 'fi-wp2v',
+      set: {
+        images: [
+          'uploads/products/2026/10/fi-wp2v-1-0b504e.jpg',
+          'uploads/products/2026/10/fi-wp2hl-2-73b24a.jpg',
+          'uploads/2018/09/FI-WP2V-4.jpg',
+          'uploads/2018/09/FI-WP2V-5.jpg',
+          'uploads/2018/09/FI-WP2V-6.jpg',
+          'uploads/2018/09/FI-WP2V-3.jpg',
+        ],
+      },
+    },
+    {
+      slug: 'fi-wp2v100',
+      set: {
+        images: [
+          'uploads/products/2026/10/fi-wp2v100-1-2a40a9.jpg',
+          'uploads/2024/01/FI-WP2V100-2.jpg',
+          'uploads/2024/01/FI-WP2V100-4.jpg',
+          'uploads/2024/01/FI-WP2V100-5.jpg',
+          'uploads/2024/01/FI-WP2V100-6.jpg',
+          'uploads/2024/01/FI-WP2V100-3.jpg',
+        ],
+      },
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
