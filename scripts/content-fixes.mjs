@@ -1395,6 +1395,18 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: the generated straight views of FS12-Array, FS15-Array, FS12 and FS15 still did not look like the
+// real products. Back to the original angled photos only; the generated files are deleted.
+FIXES.push({
+  id: '2026-12-06-fs12-fs15-angled-photos-back',
+  products: [
+    { slug: 'fs12-array', set: { images: ['uploads/2023/08/FS12-Array-lg26.jpg'] } },
+    { slug: 'fs15-array', set: { images: ['uploads/2023/08/FS12-Array-lg26.jpg'] } },
+    { slug: 'fs12', set: { images: ['uploads/2023/08/FS12-lg26.jpg'] } },
+    { slug: 'fs15', set: { images: ['uploads/products/2026/10/fs15-1-52816f-lg26.jpg'] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
