@@ -1084,6 +1084,16 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: take the three planned electronics off the website again (kept in the admin, data sheets kept).
+FIXES.push({
+  id: '2026-12-06-hide-planned-electronics',
+  products: [
+    { slug: 'fi-amp450x4', set: { is_active: 0 } },
+    { slug: 'fi-v48v2', set: { is_active: 0 } },
+    { slug: 'fi-dsp0808', set: { is_active: 0 } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);

@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
       { source: '/product/csub6p', destination: '/product/fi-sub8cs/', permanent: true },
       // no longer in the range
       { source: '/product/fi-urm500', destination: '/collection/microphones-headphones/', permanent: true },
+      // planned electronics, taken off the site again (2026-12-06)
+      ...['fi-amp450x4', 'fi-v48v2', 'fi-dsp0808'].map((slug) => ({
+        source: `/product/${slug}`,
+        destination: '/collection/amplifier-mixer/',
+        permanent: false,
+      })),
       // WordPress left this bracket with its post id as slug
       { source: '/product/22827', destination: '/product/fs-bracket1/', permanent: true },
     ];
