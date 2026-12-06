@@ -1255,6 +1255,20 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: five speakers still had angled thumbnails. Straight front views built from their own photos and
+// approved by the user: FI-CT15P and FA-SUB18X2P rectified (side and top dropped), FS4D with the top surface removed,
+// FS12-Array / FS15-Array from the straight Girino column, cut to their 70 cm / 110 cm lengths.
+FIXES.push({
+  id: '2026-12-06-speaker-front-views',
+  products: [
+    { slug: 'fi-ct15p', frontImage: 'uploads/products/2026/12/fi-ct15p-front-949265.jpg', addFront: true },
+    { slug: 'fa-sub18x2p', frontImage: 'uploads/products/2026/12/fa-sub18x2p-front-ad3eeb.jpg', addFront: true },
+    { slug: 'fs4d', frontImage: 'uploads/products/2026/12/fs4d-front-f9ca34.jpg', addFront: true },
+    { slug: 'fs12-array', frontImage: 'uploads/products/2026/12/fs12-array-front-fe4407.jpg', addFront: true },
+    { slug: 'fs15-array', frontImage: 'uploads/products/2026/12/fs15-array-front-e7abb8.jpg', addFront: true },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
