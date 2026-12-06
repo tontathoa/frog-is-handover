@@ -1140,6 +1140,21 @@ FIXES.push({
   ],
 });
 
+// User, 2026-12-06: straight front views built from the FS15 render (front faces rectified, column centred on the pole),
+// approved by the user. FS-SUB12 and FS-SUB15 share the design and front proportions, so they share one front view.
+FIXES.push({
+  id: '2026-12-06-fs-front-views',
+  products: [
+    { slug: 'fs12', frontImage: 'uploads/products/2026/12/fs12-front-206bfb.jpg', addFront: true },
+    { slug: 'fs15', frontImage: 'uploads/products/2026/12/fs15-front-86071c.jpg', addFront: true },
+    ...['fs-sub12', 'fs-sub12p', 'fs-sub15', 'fs-sub15p'].map((slug) => ({
+      slug,
+      frontImage: 'uploads/products/2026/12/fs-sub-front-222cd9.jpg',
+      addFront: true,
+    })),
+  ],
+});
+
 // Partner data via the user (2026-12-06): FI-SUB8CS weight and its four-layer grille protection. The data sheet PDF
 // (same file) was rebuilt with them. Colour is still left out.
 FIXES.push({
@@ -1224,12 +1239,13 @@ try {
       );
       notes.push(`post ${post.slug}`);
     }
-    for (const { slug, newSlug, set = {}, replace = [], create, collection: moveTo, frontImage } of fix.products ?? []) {
+    for (const { slug, newSlug, set = {}, replace = [], create, collection: moveTo, frontImage, addFront } of fix.products ?? []) {
       let [[row]] = await db.query('SELECT id, images FROM products WHERE slug = ?', [slug]);
       if (frontImage) {
-        // Move one of the product's own photos to the front (the card thumbnail); left alone if it is no longer there.
+        // Move one of the product's photos to the front (the card thumbnail). With addFront a new photo is added there;
+        // otherwise the product is left alone if the photo is no longer among its own.
         const images = row ? JSON.parse(row.images || '[]') : [];
-        if (!images.includes(frontImage)) {
+        if (!row || (!addFront && !images.includes(frontImage))) {
           notes.push(`${slug}: ${frontImage} not found, skipped`);
           continue;
         }
