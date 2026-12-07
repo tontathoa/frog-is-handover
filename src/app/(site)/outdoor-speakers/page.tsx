@@ -3,6 +3,7 @@ import CompareTable from '@/components/CompareTable';
 import { copy } from '@/components/CopyText';
 import Crumbs from '@/components/Crumbs';
 import FaqList from '@/components/FaqList';
+import JumpTrack from '@/components/JumpTrack';
 import PageHero from '@/components/PageHero';
 import PreviewBanner from '@/components/PreviewBanner';
 import ProductCard from '@/components/ProductCard';
@@ -72,7 +73,7 @@ export default async function OutdoorSpeakersPage() {
       </section>
 
       <nav className="jump" id="models" aria-label="Outdoor speakers by use">
-        <div className="jump__track">
+        <JumpTrack>
           {groups.map((group) =>
             group.items.length ? (
               <a key={group.id} href={`#${group.id}`}>
@@ -81,7 +82,7 @@ export default async function OutdoorSpeakersPage() {
             ) : null,
           )}
           {table && <a href="#compare-title">Compare</a>}
-        </div>
+        </JumpTrack>
       </nav>
 
       {groups.map((group) =>

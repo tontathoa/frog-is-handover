@@ -7,6 +7,7 @@ import Crumbs from '@/components/Crumbs';
 import DesignRequestForm from '@/components/DesignRequestForm';
 import FaqList from '@/components/FaqList';
 import ConfigTabs from '@/components/ConfigTabs';
+import JumpTrack from '@/components/JumpTrack';
 import LayoutPlan, { isOpenArea, PlanLegend, roomHeight } from '@/components/LayoutPlan';
 import PageHero, { splitLead } from '@/components/PageHero';
 import PostCard from '@/components/PostCard';
@@ -85,13 +86,13 @@ export default async function SolutionPage({ params }: Props) {
       />
 
       <nav className="jump" aria-label="On this page">
-        <div className="jump__track">
+        <JumpTrack>
           {SECTIONS.filter(([id]) => id !== 'projects' || hasProjects).map(([id, label]) => (
             <a key={id} href={`#${id}`}>
               {label}
             </a>
           ))}
-        </div>
+        </JumpTrack>
       </nav>
 
       <section className="section section--narrow sol-overview" id="overview">
