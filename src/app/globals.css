@@ -823,7 +823,7 @@ a.banner:hover > img { transform: scale(1.03); }
 .faq__item[open] summary::after { content: "–"; }
 .faq__item p { padding: 0 4px 18px; max-width: 760px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
 
-.related__list { display: flex; flex-wrap: wrap; gap: var(--gap); margin: 0 4px; }
+.related__list { display: flex; padding: 0; list-style: none; flex-wrap: wrap; gap: var(--gap); margin: 0 4px; }
 .related__list a { display: inline-flex; padding: 10px 18px; border: 1px solid var(--black); border-radius: 100px; font-weight: 600; }
 .related__list a:hover { background: var(--black); color: var(--white); }
 
