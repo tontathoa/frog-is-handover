@@ -25,3 +25,17 @@ export const SOLUTION_HERO: Record<string, { image?: string; caption?: string; p
   'auditorium-worship': { image: 'https://images.unsplash.com/photo-1773828755374-0ee802d9f44b?w=2400&q=80' },
   'school': { image: 'https://images.unsplash.com/photo-1776982298331-ca6e61e0da40?w=2400&q=80' },
 };
+
+/** Photo beside the FAQ of each solution page (Unsplash, a different shot from the hero). */
+export const SOLUTION_FAQ_IMAGE: Record<string, string> = {
+  'restaurant-cafe': 'https://images.unsplash.com/photo-1570560258879-af7f8e1447ac?w=1200&q=80',
+  'bar-lounge': 'https://images.unsplash.com/photo-1779591212480-27db281468f5?w=1200&q=80',
+  'retail-store': 'https://images.unsplash.com/photo-1771033834141-023d630b3965?w=1200&q=80',
+  'hotel-resort': 'https://images.unsplash.com/photo-1621293954908-907159247fc8?w=1200&q=80',
+  gym: 'https://images.unsplash.com/photo-1757924284732-4189190321cf?w=1200&q=80',
+  'conference-office': 'https://images.unsplash.com/photo-1764810815228-b7f9432eec5c?w=1200&q=80',
+  'outdoor-landscape': 'https://images.unsplash.com/photo-1776363497229-616cc7a541fe?w=1200&q=80',
+  'events-rental': 'https://images.unsplash.com/photo-1577042816206-2e85c23f2392?w=1200&q=80',
+  'auditorium-worship': 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&q=80',
+  school: 'https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?w=1200&q=80',
+};

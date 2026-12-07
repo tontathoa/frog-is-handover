@@ -14,8 +14,9 @@ import PostCard from '@/components/PostCard';
 import PreviewBanner from '@/components/PreviewBanner';
 import ProductCard from '@/components/ProductCard';
 import Room3D from '@/components/Room3D';
+import VenueCards from '@/components/VenueCards';
 import VideoCard from '@/components/VideoCard';
-import { SOLUTIONS, SOLUTION_HERO, SOLUTION_VIDEOS } from '@/content/solutions-index';
+import { SOLUTIONS, SOLUTION_FAQ_IMAGE, SOLUTION_HERO, SOLUTION_VIDEOS } from '@/content/solutions-index';
 import { getCollections, getPosts, getProducts, getVideos } from '@/lib/content';
 import { mediaUrl } from '@/lib/format';
 import { productShot } from '@/lib/media';
@@ -242,7 +243,7 @@ export default async function SolutionPage({ params }: Props) {
       )}
 
       <div id="faq">
-        <FaqList items={solution.faq} />
+        <FaqList items={solution.faq} image={SOLUTION_FAQ_IMAGE[solution.slug]} />
       </div>
 
       <section className="section section--narrow" id="design" aria-labelledby="design-title">
@@ -265,13 +266,7 @@ export default async function SolutionPage({ params }: Props) {
         <h2 className="section__title" id="others-title">
           Other venues
         </h2>
-        <ul className="related__list">
-          {others.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/solutions/${s.slug}/`}>{s.name}</Link>
-            </li>
-          ))}
-        </ul>
+        <VenueCards venues={others} />
       </section>
     </>
   );

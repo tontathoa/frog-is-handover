@@ -1,10 +1,10 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import CompareTable from './CompareTable';
 import FaqList from './FaqList';
 import JsonLd from './JsonLd';
 import PreviewBanner from './PreviewBanner';
 import ProductListing from './ProductListing';
+import VenueCards from './VenueCards';
 import { site } from '@/config/site';
 import { COLLECTION_COPY } from '@/content/collections';
 import { SOLUTIONS } from '@/content/solutions';
@@ -50,13 +50,7 @@ export default async function CollectionView({ slug, preview = false }: { slug: 
             <h2 className="section__title" id="related-title">
               Where they are used
             </h2>
-            <ul className="related__list">
-              {solutions.map((solution) => (
-                <li key={solution.slug}>
-                  <Link href={`/solutions/${solution.slug}/`}>{solution.name}</Link>
-                </li>
-              ))}
-            </ul>
+            <VenueCards venues={solutions} columns={solutions.length === 4 ? 4 : 3} />
           </section>
         )}
       </ProductListing>

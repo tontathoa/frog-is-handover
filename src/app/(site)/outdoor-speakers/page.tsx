@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import CompareTable from '@/components/CompareTable';
 import { copy } from '@/components/CopyText';
 import Crumbs from '@/components/Crumbs';
@@ -7,6 +6,7 @@ import JumpTrack from '@/components/JumpTrack';
 import PageHero from '@/components/PageHero';
 import PreviewBanner from '@/components/PreviewBanner';
 import ProductCard from '@/components/ProductCard';
+import VenueCards from '@/components/VenueCards';
 import { OUTDOOR } from '@/content/outdoor';
 import { SOLUTIONS } from '@/content/solutions';
 import { getCollections, getProducts } from '@/lib/content';
@@ -104,20 +104,14 @@ export default async function OutdoorSpeakersPage() {
       )}
 
       {table && <CompareTable table={table} title="Compare outdoor models" />}
-      <FaqList items={OUTDOOR.faq} />
+      <FaqList items={OUTDOOR.faq} image={OUTDOOR.faqImage} />
 
       {solutions.length > 0 && (
         <section className="section section--narrow related" aria-labelledby="related-title">
           <h2 className="section__title" id="related-title">
             Outdoor projects by venue
           </h2>
-          <ul className="related__list">
-            {solutions.map((solution) => (
-              <li key={solution.slug}>
-                <Link href={`/solutions/${solution.slug}/`}>{solution.name}</Link>
-              </li>
-            ))}
-          </ul>
+          <VenueCards venues={solutions} columns={4} />
         </section>
       )}
     </>

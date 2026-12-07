@@ -16,6 +16,8 @@ export const OUTDOOR = {
     lead: 'Speakers, columns and subwoofers rated for rain, sun and salt air, from garden landscape speakers to line arrays for open-air stages.',
     image: 'https://images.unsplash.com/photo-1791193706449-a811075610df?w=2400&q=80',
   },
+  /** Photo beside the FAQ (Unsplash). */
+  faqImage: 'https://images.unsplash.com/photo-1776363284806-873eeef565a7?w=1200&q=80',
   /** The opening answer, kept for search engines and AI assistants (first sentence answers the question). */
   intro:
     'Outdoor areas need speakers with an IP rating that matches their exposure, and a 70 V / 100 V line when the area is large. Frog-is makes weatherproof models for every part of an outdoor project.',
