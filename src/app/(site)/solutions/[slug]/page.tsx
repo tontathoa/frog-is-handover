@@ -212,6 +212,10 @@ export default async function SolutionPage({ params }: Props) {
               </div>
             ))}
           />
+          <p className="cfgs__foot">
+            * Draft configurations for typical spaces, confirmed by Frog-is engineers for each project. Quantities depend on ceiling height,
+            layout and how loud the space needs to be; the drawings are illustrations, not acoustic predictions.
+          </p>
         </div>
       </section>
 

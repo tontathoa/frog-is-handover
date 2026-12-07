@@ -1014,6 +1014,7 @@ a.phero__caption:hover { background: var(--green); color: var(--black); }
 .cfgs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
 .cfgs__title { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; font-stretch: var(--wide); line-height: 1; }
 .cfgs__sub { font-size: 15px; color: var(--text-2); }
+.cfgs__foot { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid rgba(0, 0, 0, .15); font-size: 12px; line-height: 1.55; color: var(--text-2); }
 .cfg__tabs { position: sticky; top: calc(var(--header-h) + var(--jump-h)); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 calc(-1 * var(--cfg-pad)) 22px; padding: 10px var(--cfg-pad); background: #d5d5d5; transition: box-shadow .2s; }
 .cfg__tabs.is-stuck { box-shadow: 0 8px 14px -10px rgba(0, 0, 0, .35); }
 .cfg__tab { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding: 14px 16px; border: 1px solid transparent; border-radius: 4px; background: var(--white); color: var(--black); font: inherit; text-align: left; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
