@@ -34,9 +34,6 @@ export default function ProductCard({ product, label = 'Product', heading: Headi
             {label}
             {product.line && <span className="pcard__line"> · {lineLabel(product.line)}</span>}
           </span>
-          <span className="pcard__brand" aria-hidden="true">
-            FROG-IS
-          </span>
         </div>
         <Heading className="pcard__title">{productName(product)}</Heading>
         <p className="pcard__sub">{product.subtitle}</p>
