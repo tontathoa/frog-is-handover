@@ -125,7 +125,7 @@ export default async function SolutionPage({ params }: Props) {
           if (items.length === 0) return null;
           return (
             <div key={group.role} className="sol__group">
-              <div className="sol__grouphead">
+              <div className="sol__grouphead sol__grouphead--icon">
                 <span className="sol__gicon">
                   <GroupIcon name={group.role} />
                 </span>
