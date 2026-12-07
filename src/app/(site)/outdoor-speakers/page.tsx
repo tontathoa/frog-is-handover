@@ -64,7 +64,7 @@ export default async function OutdoorSpeakersPage() {
               <h3>{card.title}</h3>
               <p>{card.text}</p>
               <p className="choose__ex">
-                <span>Models</span> {card.examples}
+                <span>Models</span> {copy(card.examples)}
               </p>
             </article>
           ))}

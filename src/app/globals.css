@@ -981,6 +981,9 @@ a.phero__caption:hover { background: var(--green); color: var(--black); }
 .choose__card h3 { font-size: 22px; font-weight: 800; font-stretch: var(--wide); line-height: 1.15; }
 .choose__card p { font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .choose__ex { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(128, 128, 128, .3); font-size: 13px !important; }
+.choose__ex a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(128, 128, 128, .55); text-underline-offset: 3px; }
+.choose__ex a:hover { text-decoration-color: currentColor; }
+.choose__card:first-child .choose__ex a { color: var(--white); }
 .choose__ex span { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .choose__guide { max-width: 900px; margin: 24px 4px 0; font-size: 16px; line-height: 1.65; }
 

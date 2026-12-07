@@ -27,19 +27,19 @@ export const OUTDOOR = {
       tag: 'IP65 · IPX6',
       title: 'Open to the weather',
       text: 'Dust-tight and protected against water jets: for walls, poles and facades in the rain, and areas that are hosed down.',
-      examples: 'FI-SMS8, FI-CT6IP, FS8IP, FA-2X6T',
+      examples: '[FI-SMS8](/product/fi-sms8-b-w/), [FI-CT6IP](/product/fi-ct6ip/), [FS8IP](/product/fs8ip/), [FA-2X6T](/product/fa-2x6t/)',
     },
     {
       tag: 'IP54 · IP55',
       title: 'Covered and semi-open',
       text: 'Splash and dust protected: for terraces under a canopy, covered walkways, pool bars and planters.',
-      examples: 'FI-SUB12IP, FI-SUB6P, FA-2X8TP',
+      examples: '[FI-SUB12IP](/product/fi-sub12ip/), [FI-SUB6P](/product/sub6p/), [FA-2X8TP](/product/fa-2x8tp/)',
     },
     {
       tag: '70 V / 100 V',
       title: 'Large areas, long cable runs',
       text: 'One amplifier drives many speakers over hundreds of metres of cable, each set to its own tap for an even level.',
-      examples: 'FI-SMS6 (60/30/15/7.5 W), FI-GS6DX, FI-HPS6',
+      examples: '[FI-SMS6](/product/fi-sms6-b-w/) (60/30/15/7.5 W), [FI-GS6DX](/product/fi-gs6dx/), [FI-HPS6](/product/fi-hps6w-b/)',
     },
   ],
   guide:
