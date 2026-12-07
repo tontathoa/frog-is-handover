@@ -151,10 +151,6 @@ export default async function SolutionPage({ params }: Props) {
 
       <section className="cfgs" id="packages" aria-labelledby="packages-title">
         <div className="cfgs__inner">
-          <p className="cfgs__note">
-            Draft configurations for typical spaces, to be confirmed by Frog-is engineers for each project. Quantities depend on ceiling
-            height, layout and how loud the space needs to be; the drawings are illustrations, not acoustic predictions.
-          </p>
           <div className="cfgs__head">
             <h2 className="cfgs__title" id="packages-title">
               Configurations

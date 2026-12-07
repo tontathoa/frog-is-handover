@@ -1011,7 +1011,6 @@ a.phero__caption:hover { background: var(--green); color: var(--black); }
 /* Configurations of a solution page, after k-array.com's environment pages: package picker, plan + 3D view, products in use. */
 .cfgs { margin: clamp(28px, 4vw, 56px) var(--gutter); border-radius: var(--radius); background: #d5d5d5; }
 .cfgs__inner { --cfg-pad: clamp(16px, 4vw, 64px); max-width: var(--max); margin: 0 auto; padding: clamp(22px, 4vw, 56px) var(--cfg-pad); }
-.cfgs__note { margin: 0 0 22px; padding: 10px 14px; border-radius: 4px; background: var(--white); font-size: 12px; line-height: 1.5; color: var(--text-2); }
 .cfgs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
 .cfgs__title { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; font-stretch: var(--wide); line-height: 1; }
 .cfgs__sub { font-size: 15px; color: var(--text-2); }
