@@ -10,10 +10,38 @@ export const OUTDOOR = {
   description:
     'Weatherproof Frog-is speakers for terraces, gardens, pools, facades and outdoor stages: IP65 surface and column speakers, landscape speakers and IP55 subwoofers.',
   h1: 'Outdoor speakers',
-  intro: [
-    'Outdoor areas need speakers with an IP rating that matches their exposure: IP65 or IPX6 for places open to rain and hose-down, IP54–IP55 for covered terraces and semi-open spaces. Frog-is makes weatherproof models for every part of an outdoor project, from landscape speakers hidden in a garden to IP65 aluminium columns on a facade and IPX6 line arrays for open-air events.',
-    'For background music around a restaurant terrace, pool deck or hotel garden, use 70 V / 100 V models such as the [FI-SMS6](/product/fi-sms6-b-w/) (taps 60/30/15/7.5 W) or the omnidirectional [FI-GS6DX](/product/fi-gs6dx/) landscape speaker, so one amplifier can feed long cable runs across several zones. Add the [FI-SUB12IP](/product/fi-sub12ip/) (IP55, 4 Ω or 70 V/100 V) when music needs weight. For announcements and music over a larger open area, the [FS4IP](/product/fs4ip/) and [FS8IP](/product/fs8ip/) aluminium columns (IP65, 140° horizontal) send sound further with less spill to the neighbours.',
+  /** Hero photo from Unsplash (rooftop terrace at sunset); real projects are linked from the solution pages. */
+  hero: {
+    eyebrow: 'Weatherproof sound',
+    lead: 'Speakers, columns and subwoofers rated for rain, sun and salt air, from garden landscape speakers to line arrays for open-air stages.',
+    image: 'https://images.unsplash.com/photo-1791193706449-a811075610df?w=2400&q=80',
+  },
+  /** The opening answer, kept for search engines and AI assistants (first sentence answers the question). */
+  intro:
+    'Outdoor areas need speakers with an IP rating that matches their exposure, and a 70 V / 100 V line when the area is large. Frog-is makes weatherproof models for every part of an outdoor project.',
+  /** Three things to decide, shown as cards. */
+  choose: [
+    {
+      tag: 'IP65 · IPX6',
+      title: 'Open to the weather',
+      text: 'Dust-tight and protected against water jets: for walls, poles and facades in the rain, and areas that are hosed down.',
+      examples: 'FI-SMS8, FI-CT6IP, FS8IP, FA-2X6T',
+    },
+    {
+      tag: 'IP54 · IP55',
+      title: 'Covered and semi-open',
+      text: 'Splash and dust protected: for terraces under a canopy, covered walkways, pool bars and planters.',
+      examples: 'FI-SUB12IP, FI-SUB6P, FA-2X8TP',
+    },
+    {
+      tag: '70 V / 100 V',
+      title: 'Large areas, long cable runs',
+      text: 'One amplifier drives many speakers over hundreds of metres of cable, each set to its own tap for an even level.',
+      examples: 'FI-SMS6 (60/30/15/7.5 W), FI-GS6DX, FI-HPS6',
+    },
   ],
+  guide:
+    'For background music around a restaurant terrace, pool deck or hotel garden, use 70 V / 100 V models such as the [FI-SMS6](/product/fi-sms6-b-w/) or the omnidirectional [FI-GS6DX](/product/fi-gs6dx/) landscape speaker. Add the [FI-SUB12IP](/product/fi-sub12ip/) (IP55, 4 Ω or 70 V/100 V) when music needs weight. For announcements and music over a larger open area, the [FS4IP](/product/fs4ip/) and [FS8IP](/product/fs8ip/) aluminium columns (IP65, 140° horizontal) send sound further with less spill to the neighbours.',
   groups: [
     {
       title: 'Terraces, patios and pool decks',

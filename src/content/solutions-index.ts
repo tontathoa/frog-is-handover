@@ -8,3 +8,20 @@ export const SOLUTION_VIDEOS: Record<string, string[]> = {
   'outdoor-landscape': ['frog-is-4'],
   'events-rental': ['frog-is-5'],
 };
+
+/**
+ * Hero photo of each solution page, from Unsplash (free licence, hot-linked through next/image).
+ * Project photos of real Frog-is installations stay in the Projects section further down.
+ */
+export const SOLUTION_HERO: Record<string, { image?: string; caption?: string; post?: string; video?: string; products?: string[] }> = {
+  'restaurant-cafe': { image: 'https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?w=2400&q=80' },
+  'bar-lounge': { image: 'https://images.unsplash.com/photo-1765021097046-425f29e30412?w=2400&q=80' },
+  'retail-store': { image: 'https://images.unsplash.com/photo-1764795850238-7a024db5e3ee?w=2400&q=80' },
+  'hotel-resort': { image: 'https://images.unsplash.com/photo-1785910723802-99967d4fa265?w=2400&q=80' },
+  'gym': { image: 'https://images.unsplash.com/photo-1689877020200-403d8542d95d?w=2400&q=80' },
+  'conference-office': { image: 'https://images.unsplash.com/photo-1777264935754-aa53096c2d68?w=2400&q=80' },
+  'outdoor-landscape': { image: 'https://images.unsplash.com/photo-1786295176034-0ff5a5d30977?w=2400&q=80' },
+  'events-rental': { image: 'https://images.unsplash.com/photo-1787677357294-291c94813bb4?w=2400&q=80' },
+  'auditorium-worship': { image: 'https://images.unsplash.com/photo-1773828755374-0ee802d9f44b?w=2400&q=80' },
+  'school': { image: 'https://images.unsplash.com/photo-1776982298331-ca6e61e0da40?w=2400&q=80' },
+};

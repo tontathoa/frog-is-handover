@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     // Uploads get a new file name when replaced, so optimized copies can be kept for a month.
     minimumCacheTTL: 2678400,
+    // Hero photos of the landing pages are hot-linked from Unsplash, as its guidelines ask.
+    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com', pathname: '/photo-*' }],
   },
   async redirects() {
     return [
