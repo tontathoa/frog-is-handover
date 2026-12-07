@@ -6,6 +6,7 @@ import { copy } from '@/components/CopyText';
 import Crumbs from '@/components/Crumbs';
 import DesignRequestForm from '@/components/DesignRequestForm';
 import FaqList from '@/components/FaqList';
+import GroupIcon from '@/components/GroupIcon';
 import ConfigTabs from '@/components/ConfigTabs';
 import JumpTrack from '@/components/JumpTrack';
 import LayoutPlan, { isOpenArea, PlanLegend, roomHeight } from '@/components/LayoutPlan';
@@ -16,7 +17,7 @@ import ProductCard from '@/components/ProductCard';
 import Room3D from '@/components/Room3D';
 import VenueCards from '@/components/VenueCards';
 import VideoCard from '@/components/VideoCard';
-import { SOLUTIONS, SOLUTION_FAQ_IMAGE, SOLUTION_HERO, SOLUTION_VIDEOS } from '@/content/solutions-index';
+import { SOLUTIONS, SOLUTION_FAQ_IMAGE, SOLUTION_HERO, SOLUTION_OVERVIEW_TITLE, SOLUTION_VIDEOS } from '@/content/solutions-index';
 import { getCollections, getPosts, getProducts, getVideos } from '@/lib/content';
 import { mediaUrl } from '@/lib/format';
 import { productShot } from '@/lib/media';
@@ -98,7 +99,7 @@ export default async function SolutionPage({ params }: Props) {
 
       <section className="section section--narrow sol-overview" id="overview">
         <div className="sol-overview__text">
-          <h2 className="section__title">What a {solution.name.toLowerCase()} needs</h2>
+          <h2 className="section__title">{SOLUTION_OVERVIEW_TITLE[solution.slug] ?? `What your ${solution.name.toLowerCase()} space needs`}</h2>
           {overview.map((text, i) => (
             <p key={i} className="copy">
               {copy(text)}
@@ -125,7 +126,15 @@ export default async function SolutionPage({ params }: Props) {
           return (
             <div key={group.role} className="sol__group">
               <div className="sol__grouphead">
-                <h3 className="sol__h">{group.role}</h3>
+                <span className="sol__gicon">
+                  <GroupIcon name={group.role} />
+                </span>
+                <div className="sol__gtitle">
+                  <h3 className="sol__h">{group.role}</h3>
+                  <span className="sol__gcount">
+                    {items.length} {items.length === 1 ? 'product' : 'products'}
+                  </span>
+                </div>
                 <p className="copy">{copy(group.why)}</p>
               </div>
               <div className="pgrid pgrid--4">

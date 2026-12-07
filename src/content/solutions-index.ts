@@ -26,6 +26,20 @@ export const SOLUTION_HERO: Record<string, { image?: string; caption?: string; p
   'school': { image: 'https://images.unsplash.com/photo-1776982298331-ca6e61e0da40?w=2400&q=80' },
 };
 
+/** Heading of the overview of each solution page, written out: "What a {name} needs" does not read for every venue name. */
+export const SOLUTION_OVERVIEW_TITLE: Record<string, string> = {
+  'restaurant-cafe': 'What a restaurant or cafe needs',
+  'bar-lounge': 'What a bar or lounge needs',
+  'retail-store': 'What a retail store needs',
+  'hotel-resort': 'What a hotel or resort needs',
+  gym: 'What a gym needs',
+  'conference-office': 'What a meeting room or office needs',
+  'outdoor-landscape': 'What an outdoor space needs',
+  'events-rental': 'What an event sound system needs',
+  'auditorium-worship': 'What an auditorium or house of worship needs',
+  school: 'What a school needs',
+};
+
 /** Photo beside the FAQ of each solution page (Unsplash, a different shot from the hero). */
 export const SOLUTION_FAQ_IMAGE: Record<string, string> = {
   'restaurant-cafe': 'https://images.unsplash.com/photo-1570560258879-af7f8e1447ac?w=1200&q=80',
