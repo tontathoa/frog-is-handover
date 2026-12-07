@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -5,11 +6,13 @@ import { copy } from '@/components/CopyText';
 import Crumbs from '@/components/Crumbs';
 import DesignRequestForm from '@/components/DesignRequestForm';
 import FaqList from '@/components/FaqList';
-import LayoutPlan from '@/components/LayoutPlan';
+import ConfigTabs from '@/components/ConfigTabs';
+import LayoutPlan, { isOpenArea, PlanLegend, roomHeight } from '@/components/LayoutPlan';
 import PageHero, { splitLead } from '@/components/PageHero';
 import PostCard from '@/components/PostCard';
 import PreviewBanner from '@/components/PreviewBanner';
 import ProductCard from '@/components/ProductCard';
+import Room3D from '@/components/Room3D';
 import VideoCard from '@/components/VideoCard';
 import { SOLUTIONS, SOLUTION_HERO, SOLUTION_VIDEOS } from '@/content/solutions-index';
 import { getCollections, getPosts, getProducts, getVideos } from '@/lib/content';
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const SECTIONS = [
   ['overview', 'Overview'],
   ['products', 'Products'],
-  ['packages', 'Packages'],
+  ['packages', 'Configurations'],
   ['projects', 'Projects'],
   ['faq', 'FAQ'],
   ['design', 'Get a design'],
@@ -77,7 +80,7 @@ export default async function SolutionPage({ params }: Props) {
         products={kit}
         actions={[
           { label: 'Request a system design', href: '#design', primary: true },
-          { label: 'See the packages', href: '#packages' },
+          { label: 'See configurations', href: '#packages' },
         ]}
       />
 
@@ -135,57 +138,91 @@ export default async function SolutionPage({ params }: Props) {
         })}
       </section>
 
-      <section className="band-paper" id="packages" aria-labelledby="packages-title">
-        <div className="section section--narrow sol">
-          <div className="sol__head">
-            <h2 className="section__title" id="packages-title">
-              Three starting packages
+      <section className="cfgs" id="packages" aria-labelledby="packages-title">
+        <div className="cfgs__inner">
+          <p className="cfgs__note">
+            Draft configurations for typical spaces, to be confirmed by Frog-is engineers for each project. Quantities depend on ceiling
+            height, layout and how loud the space needs to be; the drawings are illustrations, not acoustic predictions.
+          </p>
+          <div className="cfgs__head">
+            <h2 className="cfgs__title" id="packages-title">
+              Configurations
             </h2>
-            <p className="sol__draft">
-              Draft configurations for typical spaces, to be confirmed by Frog-is engineers for each project. Quantities depend on ceiling height,
-              layout and how loud the space needs to be.
-            </p>
+            <p className="cfgs__sub">Three starting packages. Choose the size of your space.</p>
           </div>
-          <div className="pkgs">
-            {solution.packages.map((pkg) => (
-              <article key={pkg.name} className="pkg">
-                <header className="pkg__head">
-                  <h3>{pkg.name}</h3>
-                  <span>{pkg.area}</span>
-                </header>
-                <p className="pkg__summary">{copy(pkg.summary)}</p>
-                <LayoutPlan layout={pkg.layout} title={`${pkg.name} package layout`} />
-                <table className="pkg__items">
+          <ConfigTabs
+            label="Package size"
+            tabs={solution.packages.map((pkg) => ({ label: pkg.name, note: pkg.area }))}
+            panels={solution.packages.map((pkg) => (
+              <div key={pkg.name} className="cfg">
+                <div className="cfg__meta">
+                  <p className="cfg__summary">{copy(pkg.summary)}</p>
+                  <p className="cfg__dims">
+                    {isOpenArea(pkg.layout)
+                      ? `Example area: ${pkg.layout.width} × ${pkg.layout.depth} m`
+                      : `Example room: ${pkg.layout.width} × ${pkg.layout.depth} m, ${roomHeight(pkg.layout)} m high`}
+                  </p>
+                </div>
+                <div className="cfg__views">
+                  <div className="cfg__view cfg__view--plan">
+                    <p className="cfg__label">Plan</p>
+                    <LayoutPlan layout={pkg.layout} title={`${pkg.name} package`} legend={false} />
+                  </div>
+                  <div className="cfg__view cfg__view--iso">
+                    <p className="cfg__label">3D view</p>
+                    <Room3D layout={pkg.layout} title={`${pkg.name} package`} />
+                  </div>
+                </div>
+                <PlanLegend layout={pkg.layout} />
+                <h3 className="cfg__h">Products in use</h3>
+                <table className="cfg__products">
+                  <thead>
+                    <tr>
+                      <th aria-label="Picture" />
+                      <th scope="col">Name</th>
+                      <th scope="col">Role</th>
+                      <th scope="col">Type</th>
+                    </tr>
+                  </thead>
                   <tbody>
                     {pkg.items.map((item) => {
                       const product = bySlug.get(item.product);
+                      const shot = product?.images[0] ? productShot(product.images[0]) : null;
                       return (
                         <tr key={item.product + item.role}>
-                          <td className="pkg__qty">{item.qty}×</td>
-                          <td>
+                          <td className="cfg__pic">{shot && <Image src={shot} alt="" width={72} height={72} sizes="72px" />}</td>
+                          <td className="cfg__name">
+                            <span className="cfg__qty">{item.qty} ×</span>{' '}
                             {product ? <Link href={`/product/${encodeURIComponent(product.slug)}/`}>{productName(product)}</Link> : item.product}
-                            <span>{item.role}</span>
                           </td>
+                          <td className="cfg__role">{item.role}</td>
+                          <td className="cfg__type">{product ? (short.get(product.collection ?? '') ?? '') : ''}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-              </article>
+              </div>
             ))}
-          </div>
-          {solution.layoutNotes.length > 0 && (
-            <div className="sol__notes">
-              <h3 className="sol__h">Placement rules</h3>
-              <ul className="bullets">
-                {solution.layoutNotes.map((note) => (
-                  <li key={note}>{copy(note)}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          />
         </div>
       </section>
+
+      {solution.layoutNotes.length > 0 && (
+        <section className="section section--narrow sol sol-rules" aria-labelledby="rules-title">
+          <h2 className="sol__h sol__h--lg" id="rules-title">
+            Placement rules
+          </h2>
+          <ol className="needs needs--rules">
+            {solution.layoutNotes.map((note, i) => (
+              <li key={note} className="needs__item">
+                <span className="needs__num">{String(i + 1).padStart(2, '0')}</span>
+                {copy(note)}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {hasProjects && (
         <section className="section section--narrow sol" id="projects" aria-labelledby="projects-title">
