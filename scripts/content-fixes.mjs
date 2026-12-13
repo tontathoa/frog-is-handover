@@ -1886,6 +1886,14 @@ FIXES.push({
   ],
 });
 
+// The two data sheets follow the pages (user, 14 Dec 2026): 1U and size / weight on FI-POW8, 4 × 4" drivers on FS4D.
+FIXES.push({
+  id: '2026-12-14-fi-pow8-fs4d-data-sheets',
+  products: ['fi-pow8', 'fs4d'].map((slug) => ({
+    slug, set: { files: [{ label: 'Data sheet', file: `uploads/documents/2026/12/${slug}-data-sheet.pdf` }] },
+  })),
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
