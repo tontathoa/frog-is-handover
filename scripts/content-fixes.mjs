@@ -1539,7 +1539,7 @@ FIXES.push({
 
 // Gabriel's reply to the spec review (FROGIS_Website_Spec_Reply_EN_20261212.xlsx, sheet "Specs to publish"): missing
 // values added, wrong ones corrected. Working notes in the cells (how a value was derived) are left out.
-// Not entered, because they contradict the product's own page: FI-POW8 size and weight (a 1U unit, ours is 1.5U) and
+// Not entered in this fix (see 2026-12-14-fi-pow8-1u-fs4d-4-inch below), as they contradict the product page: FI-POW8 size and weight (a 1U unit, ours is 1.5U) and
 // the 4-inch drivers in the FS4D type line (its drivers are 3.25"). Amplifier power consumption has no figures yet.
 const AMP_POWER = [['Power supply', 'AC 110–130 V / 220–240 V selectable, 50/60 Hz']];
 const SUB_IO = [['Signal connectors', 'XLR (balanced) input / output + RCA']];
@@ -1860,6 +1860,28 @@ FIXES.push({
           ] },
         ],
       },
+    },
+  ],
+});
+
+// User, 14 Dec 2026, on the two rows held back from the spec reply: FI-POW8 is a 1U unit, and FS4D follows the
+// spreadsheet (4 × 4" drivers).
+FIXES.push({
+  id: '2026-12-14-fi-pow8-1u-fs4d-4-inch',
+  products: [
+    {
+      slug: 'fi-pow8',
+      set: { subtitle: '1U 8 Channel Intelligent Power Sequencer' },
+      specRows: [{ after: 'External Switch', rows: [['Dimensions', '482 × 166 × 44 mm (1U)'], ['Net weight', '2.85 kg']] }],
+    },
+    {
+      slug: 'fs4d',
+      set: { subtitle: '53 cm active Array (4 x 4") with Dante audio network' },
+      replace: [['four 3.25’’ mid/high', 'four 4’’ mid/high'], ['(4 x 3,25” speakers)', '(4 x 4” speakers)']],
+      specRows: [
+        { row: 'Type', rows: [['Type', 'Vetro FS4D (4 × 4" column speaker)']] },
+        { row: 'Driver Size', rows: [['Driver Size', '4 inch']] },
+      ],
     },
   ],
 });
