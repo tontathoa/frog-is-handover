@@ -291,7 +291,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Pendant speakers',
         slugs: ['fi-hps6w-b', 'fi-hps5w-b'],
-        why: 'For open or high ceilings: 167° dispersion, IP65 and 60/30/15/7.5 W taps, in white or black.',
+        why: 'For open or high ceilings: 167° dispersion, IP65 and taps of 60/30/15/7.5 W (FI-HPS6) or 20/10/5/2.5 W (FI-HPS5), in white or black.',
       },
       {
         role: 'In-ceiling subwoofer',
@@ -804,7 +804,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Pendant speakers for covered areas',
         slugs: ['fi-hps6w-b', 'fi-hps5w-b'],
-        why: 'IP65 pendants with 167° dispersion and 60/30/15/7.5 W taps for pergolas, canopies and covered walkways.',
+        why: 'IP65 pendants with 167° dispersion and taps of 60/30/15/7.5 W (FI-HPS6) or 20/10/5/2.5 W (FI-HPS5) for pergolas, canopies and covered walkways.',
       },
       {
         role: 'Outdoor subwoofers',

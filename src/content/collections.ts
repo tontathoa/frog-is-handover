@@ -22,11 +22,11 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
       },
       {
         q: 'Which point source speakers can be installed outdoors?',
-        a: 'FI-CT4IP and FI-CT6IP are rated IP65, with UV-resistant enclosures and an operating range of -30°C to +70°C; FI-SMS6(ECO) and FI-SMS8 are also IP65. For gardens and landscaping, FI-GS6DX is an all-weather landscape speaker with 360° dispersion that can be installed above or below ground level. [View FI-CT6IP](/product/fi-ct6ip/).',
+        a: 'FI-CT4IP and FI-CT6IP are rated IP65, with UV-resistant enclosures and an operating range of -30°C to +70°C; FI-SMS4, FI-SMS6, FI-SMS6(ECO) and FI-SMS8 are also IP65. For gardens and landscaping, FI-GS6DX is an IP55 all-weather landscape speaker with 360° dispersion that can be installed above or below ground level. [View FI-CT6IP](/product/fi-ct6ip/).',
       },
       {
         q: 'Can I connect these speakers to a 70V or 100V line?',
-        a: 'The installation models can: FI-SMS4, FI-SMS6, FI-CT4IP, FI-CT6IP and FI-GS6DX have 70V/100V inputs with selectable power taps as well as an 8 Ω mode, and FI-SMS6(ECO) offers selectable constant voltage from 10V to 100V. The TORO, RANA and GIRINO cabinets are low impedance only (4 Ω or 8 Ω) and need a conventional power amplifier. FI-AMP300X2V offers both 4 Ω/8 Ω and 70V/100V direct outputs.',
+        a: 'The installation models can: FI-SMS4, FI-SMS6, FI-CT4IP, FI-CT6IP and FI-GS6DX have 70V/100V inputs with selectable power taps as well as an 8 Ω mode, and FI-SMS6(ECO) switches between 8 Ω and 70V/100V. The TORO, RANA and GIRINO cabinets are low impedance only (4 Ω or 8 Ω) and need a conventional power amplifier. FI-AMP300X2V offers both 4 Ω/8 Ω and 70V/100V direct outputs.',
       },
       {
         q: 'How many speakers do I need for a bar or restaurant?',
@@ -34,7 +34,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
       },
       {
         q: 'What coverage angle do the coaxial models have?',
-        a: 'FI-CT8, FI-CT8X2, FI-CT15P and FI-CB8 are rated 80°×80°, FI-CT5 60°×60°, and FI-CB10 90° horizontal by 60° vertical. A coaxial driver keeps the same tonal balance across that angle, which helps where listeners sit close to the speaker, as in bars and meeting rooms. [View FI-CB10](/product/fi-cb10/).',
+        a: 'FI-CT8, FI-CT8X2, FI-CT15P, FI-CB8 and FI-CB10 are rated 80°×80°, and FI-CT5 60°×60°. A coaxial driver keeps the same tonal balance across that angle, which helps where listeners sit close to the speaker, as in bars and meeting rooms. [View FI-CB10](/product/fi-cb10/).',
       },
     ],
     solutions: ['restaurant-cafe', 'bar-lounge', 'outdoor-landscape', 'events-rental'],

@@ -1453,6 +1453,417 @@ FIXES.push({
   ],
 });
 
+// Two new products from Gabriel's data sheets (WeChat, 10 to 12 Dec 2026). User, 14 Dec 2026: publish both.
+FIXES.push({
+  id: '2026-12-14-add-fi-sub15a-fi-db2',
+  products: [
+    {
+      slug: 'fi-sub15a',
+      create: { collection: 'subwoofers', product_line: 'performance', sort_order: 10, is_new: 1 },
+      set: {
+        title: 'FI-SUB15A',
+        subtitle: '1 × 15" active subwoofer',
+        series: 'ANDRIA',
+        images: ['uploads/products/2026/12/fi-sub15a-1-171c1e.jpg'],
+        files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-sub15a-data-sheet.pdf' }],
+        description: paragraphs(
+          'The FI-SUB15A is an active subwoofer with a single 15-inch driver. The high-power, long-excursion woofer is driven by a professional power amplifier built into the cabinet.',
+          'An intelligent closed-loop control system delivers efficient output and accurate sound. The compact amplifier combines high power, high efficiency and high fidelity with a protection circuit.',
+        ),
+        features: [
+          'Single 15-inch long-excursion woofer with a 100 mm voice coil',
+          'Built-in TH750 power amplifier, 750 W at 8 Ω',
+          'Up to 130 dB peak SPL',
+          'Closed-loop control for efficient output and accurate sound',
+          'XLR input and output',
+          'Top bracket and M20 support',
+        ],
+        applications: ['Meeting rooms and cafes', 'Multi-functional lecture halls', 'Small mobile sound systems', 'Theaters and auditoriums'],
+        specs: table([
+          ['Model', 'FI-SUB15A'],
+          ['System type', 'Single 15-inch active subwoofer'],
+          ['Frequency response (-10 dB)', '40 Hz – 250 Hz'],
+          ['Sensitivity', '98 dB'],
+          ['Nominal impedance', '8 Ω'],
+          ['Rated power (AES)', '500 W'],
+          ['Low-frequency driver', '1 × 15" ferrite woofer, 100 mm voice coil'],
+          ['Maximum SPL', '124 dB (continuous) / 130 dB (peak)'],
+          ['Amplifier', 'TH750, 750 W at 8 Ω'],
+          ['Connectors', 'Input: 1 × XLR (male); output: 1 × XLR (female)'],
+          ['Rigging', 'Top bracket, M20 support'],
+          ['Power supply', 'AC 220 V / 50 Hz'],
+          ['Dimensions (W × D × H)', '445 × 510 × 510 mm'],
+          ['Weight', '35 kg'],
+        ]),
+      },
+    },
+    {
+      slug: 'fi-db2',
+      create: { collection: 'accessories', sort_order: 7, is_new: 1 },
+      set: {
+        title: 'FI-DB2',
+        subtitle: 'Dual channel passive direct box',
+        images: ['uploads/products/2026/12/fi-db2-1-51f16a.jpg', 'uploads/products/2026/12/fi-db2-2-5470ad.jpg'],
+        files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-db2-data-sheet.pdf' }],
+        description: paragraphs(
+          'The FI-DB2 is a two-channel passive direct box. It matches the high impedance of electric guitars, keyboards and other instruments to the balanced input of a mixing console or sound card, for a stable signal.',
+          'Each channel has an input, a parallel output for an instrument amplifier, a balanced XLR output, an attenuator and a ground lift switch.',
+        ),
+        features: [
+          'Two passive channels, no power supply needed',
+          'Impedance matching between instruments and audio equipment',
+          'Parallel output feeds a guitar amplifier while the XLR output feeds the mixer',
+          'Attenuator with 0 / -20 / -40 dB settings',
+          'Ground lift switch on each channel',
+        ],
+        applications: [
+          'Connecting electric guitars and keyboards to a mixing console',
+          'Studio recording through a sound card, with effects software such as Guitar Rig',
+          'Live acoustic instruments',
+          'Desktop recording',
+        ],
+        specs: table([
+          ['Model', 'FI-DB2'],
+          ['Type', 'Dual channel passive direct box'],
+          ['Input', '50 kΩ, 1/4" TS'],
+          ['Parallel output (PARA OUT)', '50 kΩ, 1/4" TS, wired in parallel with the input'],
+          ['Attenuator (ATT)', '0 / -20 / -40 dB'],
+          ['Balanced output', 'XLR, 600 Ω (pin 1 ground, pin 2 hot, pin 3 cold)'],
+          ['Ground lift', 'On / off switch'],
+          ['Dimensions', '120 × 132 × 45 mm (4.72 × 5.2 × 1.77 in)'],
+        ]),
+      },
+    },
+  ],
+});
+
+// Gabriel's reply to the spec review (FROGIS_Website_Spec_Reply_EN_20261212.xlsx, sheet "Specs to publish"): missing
+// values added, wrong ones corrected. Working notes in the cells (how a value was derived) are left out.
+// Not entered, because they contradict the product's own page: FI-POW8 size and weight (a 1U unit, ours is 1.5U) and
+// the 4-inch drivers in the FS4D type line (its drivers are 3.25"). Amplifier power consumption has no figures yet.
+const AMP_POWER = [['Power supply', 'AC 110–130 V / 220–240 V selectable, 50/60 Hz']];
+const SUB_IO = [['Signal connectors', 'XLR (balanced) input / output + RCA']];
+const NL4 = [['Connector', 'speakON NL4']];
+const LOW_Z_ONLY = [['Impedance', '8 Ω low impedance only; no 70 / 100 V taps']];
+const STEEL = ['Material and finish', 'Steel, black powder-coated'];
+const PRODUCT_SPEC_HEAD = ['<p><strong>Product Specification</strong></p>', ''];
+FIXES.push({
+  id: '2026-12-14-spec-reply',
+  products: [
+    // Point source
+    {
+      slug: 'fi-cb10',
+      replace: [
+        ['A 10-inch ferrite magnet woofer with a 1-inch compression driver on the same axis gives a compact, high-output point source with controlled coverage and a fuller low end.',
+          'A 10-inch woofer and a high-frequency driver with a 1.5-inch throat share the same axis, for a compact, high-output point source with 80° × 80° coverage and a fuller low end.'],
+        ['the Phoenix and dual SpeakON NL4 connectors make', 'the M8 rigging points and the dual speakON NL4 connectors make'],
+        ['10 inch ferrite magnet woofer with 1 inch compression driver (coaxial)', '10 inch woofer and 1.5 inch throat high-frequency driver (coaxial), 80° × 80° coverage'],
+        ['350 W power handling and up to 127 dB peak SPL', '350 W (AES) power handling and up to 127 dB peak SPL'],
+        ['Phoenix connector and dual SpeakON NL4 for easy system integration', 'Dual speakON NL4 connectors for easy system integration'],
+      ],
+      set: {
+        specs: table([
+          ['Model', 'FI-CB10'],
+          ['System type', 'Single 10" two-way coaxial full-range loudspeaker'],
+          ['Frequency response', '70 Hz – 20 kHz'],
+          ['Sensitivity (1 W / 1 m)', '96 dB'],
+          ['Nominal impedance', '8 Ω'],
+          ['Rated power (AES)', '350 W'],
+          ['Low-frequency driver', '1 × 10" woofer, 75 mm voice coil'],
+          ['High-frequency driver', '1 × 1.5" throat, 75 mm voice coil'],
+          ['Nominal coverage (H × V)', '80° × 80°'],
+          ['Maximum SPL', '121 dB (continuous) / 127 dB (peak)'],
+          ['Rigging hardware', 'M8 rigging points, base mount'],
+          ['Connectors', '2 × NL4MP'],
+          ['Dimensions', '345 × 370 × 480 mm'],
+          ['Net weight', '17 kg'],
+        ]),
+      },
+    },
+    { slug: 'fi-ct4ip', specRows: [{ after: 'Maximum SPL', rows: [['Coverage angle', '135° conical']] }] },
+    { slug: 'fi-ct6ip', specRows: [{ after: 'Maximum SPL', rows: [['Coverage angle', '120° conical']] }] },
+    {
+      slug: 'fi-gs6dx',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '107 dB @ 1 m']] },
+        { after: 'Dispersion', rows: [['IP rating', 'IP55'], ['Connector', 'Waterproof flying lead (fixed cable, no connector)']] },
+        { after: 'Base Diameter', rows: [['Weight', '6.5 kg']] },
+      ],
+    },
+    {
+      slug: 'fi-m50',
+      specRows: [{ after: 'Maximum SPL', rows: [['Coverage angle (H × V)', '120° × 120°'], ['Input impedance / sensitivity', '10 kΩ balanced; +4 dBu / −10 dBV']] }],
+    },
+    {
+      slug: 'fi-sms4-b-w',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '108 dB @ 1 m'], ['Coverage angle (H × V)', '110° × 110°']] },
+        { after: 'Line input', rows: [['IP rating', 'IP65']] },
+        { row: 'Net Weight', rows: [['Net weight (woofer driver only)', '685 g']] },
+      ],
+    },
+    {
+      slug: 'fi-sms6-b-w',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '112 dB @ 1 m'], ['Coverage angle', '105° conical']] },
+        { after: 'Line input', rows: [['IP rating', 'IP65']] },
+        { row: 'Net Weight', rows: [['Net weight (woofer driver only)', '1.1 kg']] },
+      ],
+    },
+    {
+      slug: 'fi-sms6eco',
+      specRows: [
+        { row: 'Peak Power', rows: [['Rated power (RMS)', '50 W'], ['Peak Power', '100 W']] },
+        { row: 'Selectable Constant Voltage', rows: [['Selectable Constant Voltage', '70 V / 100 V']] },
+        { after: 'Frequency Response', rows: [['Sensitivity (1 W / 1 m)', 'approx. 81 dB']] },
+        { after: 'Max Continuous SPL', rows: [['Coverage angle', '105° conical'], ['Connector', 'Waterproof connector']] },
+      ],
+      replace: [['10V–100V constant voltage', '70 V / 100 V constant voltage'], ['10–100V constant voltage', '70 V / 100 V constant voltage']],
+    },
+    {
+      slug: 'fi-sms6pro',   // the page showed the FI-SMS6 (B/W) table
+      set: {
+        specs: [
+          { title: 'General Specification', rows: [
+            ['Type', 'FI-SMS6 (PRO)'],
+            ['Frequency response', '50 Hz – 20 kHz'],
+            ['Sensitivity', '93 dB @ 1 W / 1 m'],
+            ['Power handling', '80 W'],
+            ['Power taps', '80 / 40 / 25 / 10 W & 8 Ω'],
+            ['Line input', '100 V / 70 V'],
+            ['Dimensions', '344.5 × 220 × 227.3 mm'],
+          ] },
+          { title: 'Physical Specification', rows: [
+            ['Material (panel)', 'HIPS'],
+            ['Grille', 'Powder-coated aluminium mesh'],
+            ['Component (L.Speaker)', '6.5" woofer'],
+            ['Component (H.Speaker)', '1" silk dome'],
+            ['Finished colour', 'White / Black'],
+            ['Unit weight', '4.3 kg'],
+          ] },
+          { title: 'Woofer Speaker Specification', rows: [
+            ['Voice coil size', 'ASV ø25.5 × ø0.19 × 2 layers'],
+            ['DC impedance', '6.8 Ω'],
+            ['Former', 'ASV'],
+            ['Magnet', 'Ferrite (400 g) ø90 × ø32 × 15 (Y30)'],
+            ['Basket', 'Iron'],
+            ['Cone material', 'Paper'],
+            ['Spider', 'Conex'],
+            ['Dust cap', 'Paper'],
+            ['Net weight (woofer driver only)', '1.1 kg'],
+          ] },
+        ],
+      },
+    },
+    {
+      slug: 'fi-sms8-b-w',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '114 dB @ 1 m'], ['Coverage angle (H × V)', '100° × 100°'], ...LOW_Z_ONLY] },
+        { after: 'Weather Protection', rows: [['Connector', 'Waterproof flying lead (fixed cable, no connector)']] },
+      ],
+    },
+    // Ceiling and pendant
+    { slug: 'fi-cs2w', specRows: [{ after: 'Max SPL', rows: [['Coverage angle', '130° conical']] }] },
+    {
+      slug: 'fi-cs3',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '105 dB @ 1 m'], ['Coverage angle', '130° conical']] },
+        { after: 'Frequency Range', rows: [['Connector', 'Push-type binding post terminals']] },
+      ],
+    },
+    { slug: 'fi-cs4w', specRows: [{ after: 'Frequency Response (+/- 10dB)', rows: [['Coverage angle', '90°–120° adjustable (rotatable tweeter)']] }] },
+    { slug: 'fi-cs5w', specRows: [{ after: 'Sensitivity', rows: [['Max SPL', '107 dB @ 1 m'], ['Coverage angle', '110° conical (fixed tweeter)']] }] },
+    { slug: 'fi-cs8w', specRows: [{ after: 'Frequency Response (+/- 10dB)', rows: [['Coverage angle', '110° conical']] }] },
+    {
+      slug: 'fi-cs6bt',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '109 dB @ 1 m'], ['Coverage angle', '110° conical']] },
+        { after: 'Rated power', rows: [['Connector', 'Phoenix (Euroblock) terminal']] },
+      ],
+    },
+    {
+      slug: 'fi-mdx8',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '112 dB @ 1 m'], ['Coverage angle', '110° conical']] },
+        { after: 'Enclosure', rows: [['Connector', 'Phoenix (Euroblock) terminal']] },
+      ],
+    },
+    {
+      slug: 'fi-hps5w-b',   // the page showed the FI-HPS6 figures
+      specRows: [
+        { row: 'Frequency Response', rows: [['Frequency Response', '75 Hz – 20 kHz']] },
+        { row: 'Sensitivity', rows: [['Sensitivity', '85 dB @ 1 W / 1 m'], ['Max SPL', '100 dB @ 1 m (calculated)']] },
+        { row: 'Power Taps', rows: [['Power Taps', '20 / 10 / 5 / 2.5 W (100 V)']] },
+        { row: 'Rated power', rows: [['Rated power', '30 W @ 8 Ω']] },
+        { row: 'Connection', rows: [['Connection', 'Phoenix, 4 contacts']] },
+        { row: 'Dimensions', rows: [['Dimensions', 'ø192 × 315 mm']] },
+        { row: 'Net Weight', rows: [['Net Weight', 'approx. 1.5 kg']] },
+        { row: 'Packing Weight', rows: [['Packing Weight', 'approx. 7 kg / 4 pcs']] },
+      ],
+    },
+    { slug: 'fi-hps6w-b', specRows: [{ after: 'Sensitivity', rows: [['Max SPL', '108 dB @ 1 m (calculated)']] }] },
+    // Columns and line arrays
+    { slug: 'fs4ip', specRows: [{ after: 'Maximum SPL (1 m) Peak', rows: LOW_Z_ONLY }, { after: 'Finish', rows: [['IP rating', 'IP65'], ...NL4] }] },
+    { slug: 'fs8ip', specRows: [{ after: 'Maximum SPL (1 m) Peak', rows: LOW_Z_ONLY }, { after: 'Finish', rows: [['IP rating', 'IP65'], ...NL4] }] },
+    { slug: 'fs12-array', specRows: [{ after: 'Impedance', rows: NL4 }] },
+    { slug: 'fs15-array', specRows: [{ after: 'Impedance', rows: NL4 }] },
+    { slug: 'fs4d', specRows: [{ row: 'Type', rows: [['Type', 'Vetro FS4D column speaker']] }] },
+    {
+      slug: 'fa-2x10s',
+      specRows: [{ row: 'Frequency response', rows: [['Frequency response', '30 Hz – 200 Hz (±3 dB)'], ['Coverage angle (H × V)', 'Omnidirectional below 200 Hz']] }],
+    },
+    { slug: 'fa-2x12tp', specRows: [{ before: 'Peak power', rows: [['Rated power (RMS / AES)', 'LF 600 W / HF 160 W']] }] },
+    // Subwoofers
+    { slug: 'fi-sub10a', specRows: [{ after: 'Transducers', rows: SUB_IO }] },
+    { slug: 'fi-sub12a', specRows: [{ after: 'Transducers', rows: SUB_IO }] },
+    { slug: 'fi-sub10p', specRows: [{ after: 'Power handling', rows: [['Sensitivity (1 W / 1 m)', 'approx. 91 dB']] }, { after: 'Transducers', rows: NL4 }] },
+    {
+      slug: 'fi-sub12p',
+      specRows: [
+        { row: 'SPL', rows: [['Sensitivity (1 W / 1 m)', 'approx. 92 dB'], ['Max SPL', '117 dB cont. / 123 dB peak']] },
+        { after: 'Transducers', rows: NL4 },
+      ],
+    },
+    {
+      slug: 'fi-sub12ip',
+      specRows: [
+        { after: 'Sensitivity', rows: [['Max SPL', '112 dB @ 1 m']] },
+        { after: 'Cabinet Dimensions', rows: [['Weight', '14 kg'], ['IP rating', 'IP55'], ...NL4] },
+      ],
+    },
+    { slug: 'fi-sub18a', specRows: [{ row: 'Power consumption', rows: [['Rated output power', '1200 W']] }] },
+    { slug: 'fi-sub6a', specRows: [{ after: 'Product Type', rows: [['Driver size', '6.5"']] }, { after: 'Frequency Response', rows: [['Max SPL', '102 dB @ 1 m']] }] },
+    { slug: 'fi-sub8cs', specRows: [{ after: 'Sensitivity (1 W / 1 m)', rows: [['Max SPL', '115 dB @ 1 m']] }] },
+    { slug: 'fs-sub12', specRows: [{ after: 'Crossover', rows: SUB_IO }] },
+    { slug: 'fs-sub15', specRows: [{ after: 'Crossover', rows: SUB_IO }] },
+    { slug: 'fs-sub12p', specRows: [{ after: 'Impedence', rows: NL4 }] },
+    { slug: 'fs-sub15p', specRows: [{ after: 'Impedence', rows: NL4 }] },
+    // Amplifiers, mixers
+    ...['fi-amp2', 'fi-amp4', 'fi-amp8', 'fi-amp4k', 'fi-amp300x2v', 'fi-amp500x2', 'fi-amp500x2v', 'fi-amp850x2', 'fi-amp350ktv'].map((slug) => ({
+      slug, specRows: [{ after: 'Protection', rows: AMP_POWER }],
+    })),
+    {
+      slug: 'fi-mix8a',   // the power section repeated the EQ figures
+      specRows: [
+        { row: 'Rated Power Output', rows: [['Rated Power Output', '280 W @ 4 Ω (1 kHz, THD 1%)'], ['Music power', '560 W @ 4 Ω']] },
+        { row: 'Power Consumption', rows: [['Power Consumption', '50 W @ 1/8 rated output; approx. 330 W at full load (calculated)']] },
+        { row: 'Operating Voltage', rows: [['Operating Voltage', 'AC 100–120 V / 220–240 V selectable, 50/60 Hz']] },
+        { row: 'Fuse Ratings', rows: [['Fuse Ratings', '100–120 V: 1 A slow-blow, 5 × 20 mm; 220–240 V: 0.5 A slow-blow, 5 × 20 mm']] },
+        { row: 'Net Dimension', rows: [['Net Dimension', '390 × 320 × 85 mm']] },
+        { row: 'Package Dimension', rows: [['Package Dimension', '420 × 415 × 135 mm']] },
+      ],
+    },
+    { slug: 'fi-mix24', specRows: [{ row: 'Low', rows: [['Low', '80 Hz +/- 15 dB']] }] },
+    // Microphones and headphones
+    { slug: 'fi-eh300', specRows: [{ after: 'Impedance', rows: [['Sensitivity', '110 dB (1 kHz / 1 mW)']] }] },
+    { slug: 'fi-wp2hl', specRows: [{ after: 'Form Factor', rows: [['Lavalier polar pattern', 'Omnidirectional']] }] },
+    {
+      slug: 'fi-wp2v',
+      specRows: [
+        { after: 'Microphone Type', rows: [['Polar pattern', 'Supercardioid']] },
+        { row: 'Maximum audio input level', rows: [['Maximum audio input level', '140 dB SPL']] },
+      ],
+    },
+    {
+      slug: 'fi-wp2v100',
+      specRows: [
+        { row: '￼￼Frequency range and transmitter output level', rows: [['Frequency range and transmitter output level', '470-490Mhz']] },
+        { before: 'Maximum audio input level', rows: [['Polar pattern', 'Supercardioid'], ['Output impedance', '200 Ω']] },
+        { row: 'Size', match: 'Image Rejection', rows: [['Image Rejection', '>70dB']] },
+      ],
+    },
+    {
+      slug: 'fi-sp',
+      set: {
+        subtitle: '4-channel antenna combiner / distributor',
+        specs: [
+          { title: 'System', rows: [
+            ['Type', '4-channel antenna combiner / distributor (BNC × 2 in, BNC × 10 out)'],
+            ['Frequency Range', '450 MHz – 950 MHz'],
+            ['Insertion Loss', '2–4 dB'],
+            ['Internal Amplifier Gain', '6 dB'],
+            ['Internal Amplifier Noise Factor', '1.5 dB'],
+            ['Output Interface Isolation', '> 30 dB'],
+            ['Input / output impedance', '50 Ω'],
+          ] },
+          { title: 'Physical', rows: [
+            ['Input Interface', '2 × BNC male'],
+            ['Output Interface', '10 × BNC male'],
+            ['DC outlets', '4 (600 mA each)'],
+            ['Indicators', '1 × power LED, 2 × signal LED'],
+            ['Power supply', 'DC 12 V / 3 A external adaptor'],
+            ['Dimensions', '482 × 45 × 175 mm (19" rack, 1U)'],
+            ['Net weight', '2 kg'],
+            ['Operating temperature', '−10 ~ +50 °C'],
+          ] },
+        ],
+      },
+    },
+    // Brackets: the specification lines move from the description to the table
+    {
+      slug: 'fi-ang',
+      set: { specs: table([['Load capacity', '≤ 10 kg'], ['Horizontal angle', '−90° ~ +90°'], ['Vertical angle', '−15° ~ +20°'], ['Compatible models', 'FI-SMS4 (W/B), FI-SMS6 (W/B)'], STEEL]) },
+      replace: [PRODUCT_SPEC_HEAD, ['<p>Load bearing: &lt;= 10KG</p>', ''], ['<p>Horizontal Angle: -90°~ + 90°</p>', ''], ['<p>Vertical Angle: -15° ~ + 20°</p>', '']],
+    },
+    { slug: 'fi-ang3', set: { specs: table([['Compatible models', 'FA-3X10TP, FA-2X8TP, FA-10TP'], STEEL]) } },
+    {
+      slug: 'fp-bracket1',
+      set: { specs: table([['Load capacity', '≤ 50 kg'], ['Horizontal angle', '−90° ~ +90°'], ['Vertical angle', '0° ~ +30°'], ['Wall offset', '≤ 37 cm'], ['Compatible models', 'FP8, FP12, FP15, FP8P, FP12P, FP15P'], STEEL]) },
+      replace: [PRODUCT_SPEC_HEAD, ['<p>Load bearing: &lt;= 50KG</p>', ''], ['<p>Horizontal Angle: -90°~ + 90°</p>', ''], ['<p>Vertical Angle: 0° ~ + 30°</p>', '']],
+    },
+    {
+      slug: 'fs-bracket1',
+      set: { specs: table([['Load capacity', '≤ 40 kg'], ['Horizontal angle', '−90° ~ +90°'], ['Vertical angle', '−7.5° ~ +90°'], ['Compatible models', 'FS12, FS15'], STEEL]) },
+      replace: [PRODUCT_SPEC_HEAD, ['<p>Load bearing: &lt;= 40KG</p>', ''], ['<p>Horizontal Angle: -90°~ + 90°</p>', ''], ['<p>Vertical Angle: -7.5° ~ + 90</p>', '']],
+    },
+    {
+      slug: 'fs-bracket2',
+      set: { specs: table([['Load capacity', '≤ 20 kg'], ['Horizontal angle', '−90° ~ +90°'], ['Vertical angle', '−5° ~ +30°'], ['Compatible models', 'FS2X3, FS4X3'], ['Speaker mounting holes', 'ø8: 60–80 mm; ø6: 30–80 mm'], ['Dimensions', '75 / 100 / 65 mm (see the drawing in the data sheet)'], STEEL]) },
+      replace: [PRODUCT_SPEC_HEAD, ['<p>Load bearing: &lt;= 20KG</p>', ''], ['<p>Horizontal Angle: -90°~ + 90°</p>', ''], ['<p>Vertical Angle: -5° ~ + 30°</p>', '']],
+    },
+    // Item lists, from the PDFs on these two pages
+    {
+      slug: 'fi-tms',
+      set: {
+        specs: [
+          { title: 'Microphone stands', rows: [['FI-TMS', 'Tall microphone stand with boom'], ['FI-SMS', 'Short microphone stand with boom'], ['FI-RMS', 'Round base microphone stand']] },
+          { title: 'Microphone cables', rows: [['FI-MC1', 'Microphone cable, 1 m'], ['FI-MC6', 'Microphone cable, 6 m'], ['FI-MC10', 'Microphone cable, 10 m']] },
+          { title: 'Patch boxes', rows: [
+            ['FI-PT-12/4/10M', '12 in / 4 out, with 10 m snake'], ['FI-PT-12/4/20M', '12 in / 4 out, with 20 m snake'], ['FI-PT-12/4/30M', '12 in / 4 out, with 30 m snake'],
+            ['FI-PT-16/4/10M', '16 in / 4 out, with 10 m snake'], ['FI-PT-16/4/20M', '16 in / 4 out, with 20 m snake'], ['FI-PT-16/4/30M', '16 in / 4 out, with 30 m snake'],
+          ] },
+          { title: 'Miscellaneous', rows: [
+            ['FI-SS', 'Speaker stand (tripod)'], ['FI-Vent / FI-Blank', 'Vent and blank panels, 1U'],
+            ['FI-PBar4', 'Universal power bar, 4 outlets, IEC connection'], ['FI-POW12', 'Power sequencer / distribution, 12 outlets'],
+          ] },
+        ],
+      },
+    },
+    {
+      slug: 'fi-xlrf10',
+      set: {
+        specs: [
+          { title: 'Connectors', rows: [
+            ['FI-XLRM10 / FI-XLRM100', 'XLR male connector, bulk 10 / 100'], ['FI-XLRF10 / FI-XLRF100', 'XLR female connector, bulk 10 / 100'],
+            ['FI-TRS10 / FI-TRS100', '1/4" TRS connector, bulk 10 / 100'], ['FI-RCA10 / FI-RCA100', 'RCA male connector, bulk 10 / 100'],
+            ['FI-SC4-10 / FI-SC4-100', 'Speakon connector (4 contacts), bulk 10 / 100'], ['FI-SPAD', 'Speakon female to female adaptor, bulk 10'],
+          ] },
+          { title: 'Adaptor cables, 1.5 m', rows: [
+            ['FI-XM-TRS1.5', 'XLR male to TRS 6.5 mm'], ['FI-XF-TRS1.5', 'XLR female to TRS 6.5 mm'], ['FI-TRS-R1.5', '1/4" TRS to RCA male'],
+            ['FI-XM-R1.5', 'XLR male to RCA male'], ['FI-XF-R1.5', 'XLR female to RCA male'],
+          ] },
+          { title: 'Speakon cables', rows: [
+            ['FI-SC1.5M', '1.5 m, 4 conductors, GA.10 / 2.5 mm'], ['FI-SC6M', '6 m, 4 conductors, GA.10 / 2.5 mm'], ['FI-SC10M', '12 m, 4 conductors, GA.10 / 2.5 mm'],
+          ] },
+          { title: 'Cable by the roll, 100 m', rows: [
+            ['FI-MCM-100', 'Microphone cable'], ['FI-SCM2-100', 'Speaker cable, 2 conductors, GA.10 / 2.5 mm'], ['FI-SCM4-100', 'Speaker cable, 4 conductors, GA.10 / 2.5 mm'],
+          ] },
+        ],
+      },
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
@@ -1494,7 +1905,7 @@ try {
       );
       notes.push(`post ${post.slug}`);
     }
-    for (const { slug, newSlug, set = {}, replace = [], create, collection: moveTo, frontImage, addFront } of fix.products ?? []) {
+    for (const { slug, newSlug, set = {}, replace = [], specRows = [], create, collection: moveTo, frontImage, addFront } of fix.products ?? []) {
       let [[row]] = await db.query('SELECT id, images FROM products WHERE slug = ?', [slug]);
       if (frontImage) {
         // Move one of the product's photos to the front (the card thumbnail). With addFront a new photo is added there;
@@ -1557,6 +1968,28 @@ try {
       }
       sets.push('updated_at = NOW()');
       await db.query(`UPDATE products SET ${sets.join(', ')} WHERE id = ?`, [...values, row.id]);
+      if (specRows.length) {
+        // Single rows of the specification table, found by label (case and a trailing colon are ignored): `row` is
+        // replaced by `rows`; `after` / `before` keep the row and add `rows` next to it. `match` (text in the value)
+        // picks one of several rows with the same label.
+        const [[{ specs }]] = await db.query('SELECT specs FROM products WHERE id = ?', [row.id]);
+        const groups = JSON.parse(specs || '[]');
+        const key = (label) => String(label).trim().replace(/:+$/, '').toLowerCase();
+        for (const { row: target, after, before, match = '', rows } of specRows) {
+          const label = target ?? after ?? before;
+          const hits = groups.flatMap((group) => group.rows
+            .map((entry, index) => ({ group, index, entry }))
+            .filter(({ entry }) => key(entry[0]) === key(label) && String(entry[1]).includes(match)));
+          if (hits.length === 0) {
+            notes.push(`${slug}: spec row "${label}" not found, skipped`);
+            continue;
+          }
+          if (hits.length > 1) notes.push(`${slug}: "${label}" found ${hits.length} times, first one used`);
+          const { group, index } = hits[0];
+          group.rows.splice(after ? index + 1 : index, target ? 1 : 0, ...rows);
+        }
+        await db.query('UPDATE products SET specs = ? WHERE id = ?', [JSON.stringify(groups), row.id]);
+      }
       if (!create) notes.push(newSlug ? `${slug} -> ${newSlug}` : slug);
     }
     await db.query('INSERT INTO content_fixes (id) VALUES (?)', [fix.id]);
