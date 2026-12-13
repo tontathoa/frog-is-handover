@@ -1419,6 +1419,40 @@ FIXES.push({
   },
 });
 
+// Gabriel, 10 Dec 2026: revised FI-CS6W (ABS front panel, 6" woofer, 6/15/30 W taps, coverage, frequency range) and
+// its new data sheet. Max SPL follows the R1 sheet sent the same day. Everything else is unchanged.
+FIXES.push({
+  id: '2026-12-14-fi-cs6w-revised-specs',
+  products: [
+    {
+      slug: 'fi-cs6w',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-cs6w-data-sheet.pdf' }] },
+      replace: [
+        ['The ceiling speaker FI-CS6W is white, with an Metal housing and metal protecting grille.',
+          'The white FI-CS6W has an ABS resin front panel, metal back can and metal front grille.'],
+        ['360° rotatable tweeter', '360° rotatable tweeter, 90°~120° coverage'],
+        ['High resistant Metal housing that protects it', 'High resistant metal back can that protects it'],
+        ['["Frequency Response (+/- 10dB)","55 Hz - 22kHz"]',
+          '["Frequency Response (-10dB)","60 Hz - 20 kHz"],["Coverage","90°~120° conical (-6dB), adjustable (rotatable tweeter)"]'],
+        ['"above 95 dB"', '"above 97 dB"'],
+        ['"30/15/7.5/3.75W; 8 Ω : 40W"', '"100 V: 6 / 15 / 30 W; 70 V: 6 / 15 / 30 W; 8 Ω: 40 W"'],
+        ['["Material (panel)","Metal"]', '["Front panel material","ABS resin"],["Back can (enclosure) material","Metal"]'],
+        ['"6.5\\" (PCK + PF) Woofer"', '"6\\" (PCK + PF) Woofer"'],
+      ],
+    },
+  ],
+});
+
+// User, 14 Dec 2026: FI-CS6W follows its data sheet (mounting hole 240 mm, the page said 230), and FI-SUB15U is hidden:
+// Gabriel's reply of 12 Dec says the product is not final and its figures should not be published yet.
+FIXES.push({
+  id: '2026-12-14-fi-cs6w-hole-hide-sub15u',
+  products: [
+    { slug: 'fi-cs6w', replace: [['["Hole for mounting (mm)","ø 230"]', '["Hole for mounting (mm)","ø 240"]']] },
+    { slug: 'fi-sub15u', set: { is_active: 0 } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);

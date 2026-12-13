@@ -117,7 +117,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
     h1: 'Ceiling speakers',
     intro: [
       'Ceiling speakers are the standard way to deliver even background music and paging across restaurants, shops, hotels, offices and classrooms: choose a 70V/100V model with power taps for multi-zone commercial systems, a Dante model for networked AV, and a larger driver where ceilings are high or music matters.',
-      'The HYLA two-way range covers most rooms: FI-CS4W (4", taps 20/10/5/2.5 W), FI-CS5W (5.25", taps up to 30 W), [FI-CS6W](/product/fi-cs6w/) (6.5", taps 30/15/7.5/3.75 W) and FI-CS8W (8", taps 60/30/15/7.5 W, 94 dB sensitivity), all on 100V/70V lines or 8 Ω. FI-CS2W needs only a 95 mm cutout for tight ceilings, and FI-MDX8 is a 3-way model with dual passive radiators that is 90 mm deep (8 Ω, 80 W). Where there is no ceiling void, the FI-HPS5 and FI-HPS6 pendant speakers hang from the structure, rated IP65 with 167° dispersion.',
+      'The HYLA two-way range covers most rooms: FI-CS4W (4", taps 20/10/5/2.5 W), FI-CS5W (5.25", taps up to 30 W), [FI-CS6W](/product/fi-cs6w/) (6", taps 30/15/6 W) and FI-CS8W (8", taps 60/30/15/7.5 W, 94 dB sensitivity), all on 100V/70V lines or 8 Ω. FI-CS2W needs only a 95 mm cutout for tight ceilings, and FI-MDX8 is a 3-way model with dual passive radiators that is 90 mm deep (8 Ω, 80 W). Where there is no ceiling void, the FI-HPS5 and FI-HPS6 pendant speakers hang from the structure, rated IP65 with 167° dispersion.',
       'For networked systems, [FI-CS6D](/product/fi-cs6d/) and FI-CS8D receive Dante audio and PoE power over one RJ-45 cable, at 60 W and 100 W with 110° coverage. FI-CS6BT is a Bluetooth ceiling speaker with its own amplifier for hotel rooms and small spaces. Pair passive 70V/100V models with a constant-voltage amplifier from the [amplifier range](/collection/amplifier-mixer/), and add the in-ceiling FI-SUB8CS subwoofer for fuller music.',
     ],
     faq: [
@@ -131,7 +131,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
       },
       {
         q: 'How do I size the amplifier for a 70V/100V ceiling system?',
-        a: 'Add up the tap settings of every speaker on the line and choose an amplifier channel rated above the total, keeping about 20 to 25% headroom. For example, 12 × FI-CS6W on the 7.5 W tap draw 90 W, well within one channel of FI-AMP300X2V (2 × 300 W at 70V/100V). [See the amplifiers](/collection/amplifier-mixer/).',
+        a: 'Add up the tap settings of every speaker on the line and choose an amplifier channel rated above the total, keeping about 20 to 25% headroom. For example, 12 × FI-CS6W on the 15 W tap draw 180 W, well within one channel of FI-AMP300X2V (2 × 300 W at 70V/100V). [See the amplifiers](/collection/amplifier-mixer/).',
       },
       {
         q: 'Can ceiling speakers be used in damp or semi-outdoor areas?',

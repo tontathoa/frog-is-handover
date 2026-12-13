@@ -31,7 +31,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Ceiling speakers',
         slugs: ['fi-cs6w', 'fi-cs5w', 'fi-mdx8'],
-        why: 'The FI-CS6W pairs a 6.5-inch woofer with a 1-inch silk tweeter and 70V/100V taps from 3.75 to 30 W; the FI-MDX8 adds dual passive radiators for a 45 Hz to 20 kHz response in premium rooms.',
+        why: 'The FI-CS6W pairs a 6-inch woofer with a 1-inch silk tweeter and 70V/100V taps from 6 to 30 W; the FI-MDX8 adds dual passive radiators for a 45 Hz to 20 kHz response in premium rooms.',
       },
       {
         role: 'Surface speakers',
@@ -112,7 +112,7 @@ export const SOLUTIONS: Solution[] = [
     faq: [
       {
         q: 'How many speakers do I need for a 100 m² restaurant?',
-        a: 'Under a ceiling of about 3 m, plan one 6.5-inch ceiling speaker for every 15–20 m² of dining room, so five to seven FI-CS6W for 100 m². Our Medium package uses ten speakers for up to 200 m². Lower ceilings or louder music need closer spacing.',
+        a: 'Under a ceiling of about 3 m, plan one 6-inch ceiling speaker for every 15–20 m² of dining room, so five to seven FI-CS6W for 100 m². Our Medium package uses ten speakers for up to 200 m². Lower ceilings or louder music need closer spacing.',
       },
       {
         q: 'Do I need a subwoofer in a restaurant?',
@@ -359,7 +359,7 @@ export const SOLUTIONS: Solution[] = [
     faq: [
       {
         q: 'How many ceiling speakers does a store need?',
-        a: 'For background music under a 3 m ceiling, plan one 6.5-inch ceiling speaker per 15–20 m². A 150 m² sales floor takes eight to ten FI-CS6W; add one or two smaller speakers for the fitting rooms and the till.',
+        a: 'For background music under a 3 m ceiling, plan one 6-inch ceiling speaker per 15–20 m². A 150 m² sales floor takes eight to ten FI-CS6W; add one or two smaller speakers for the fitting rooms and the till.',
       },
       {
         q: 'Should store music come from ceiling or wall speakers?',
@@ -493,7 +493,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: 'How many speakers does a hotel lobby need?',
-        a: 'Under a 3–4 m ceiling, plan one 6.5-inch ceiling speaker per 15–20 m², so eight to ten for a 150 m² lobby. Higher ceilings call for higher-output speakers such as the FI-CS8W, with 94 dB sensitivity and a 60 W tap.',
+        a: 'Under a 3–4 m ceiling, plan one 6-inch ceiling speaker per 15–20 m², so eight to ten for a 150 m² lobby. Higher ceilings call for higher-output speakers such as the FI-CS8W, with 94 dB sensitivity and a 60 W tap.',
       },
       {
         q: 'Can guests play their own music in their rooms?',
@@ -1053,8 +1053,8 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         role: 'Subwoofers',
-        slugs: ['fi-sub15u', 'fs-sub15p'],
-        why: 'The FI-SUB15U reaches 32 Hz with a Phoenix connector for fixed installation; the FS-SUB15P reaches 38 Hz and 124 dB continuous.',
+        slugs: ['fs-sub15p', 'fs-sub15'],
+        why: 'The FS-SUB15P reaches 38 Hz and 124 dB continuous from one amplifier channel; the FS-SUB15A is the self-powered version.',
       },
       {
         role: 'Processing and amplification',
@@ -1088,7 +1088,7 @@ export const SOLUTIONS: Solution[] = [
         items: [
           { product: 'fs15-array', qty: 2, role: 'Main column speakers, left and right' },
           { product: 'fs12-array', qty: 2, role: 'Delay column speakers for the rear seats' },
-          { product: 'fi-sub15u', qty: 1, role: 'Subwoofer for music' },
+          { product: 'fs-sub15p', qty: 1, role: 'Subwoofer for music' },
           { product: 'fi-amp600dsp', qty: 1, role: '4-channel amplifier: mains, delays and subwoofer' },
           { product: 'fi-p4x8-2', qty: 1, role: 'Speaker processor for delay and EQ' },
           { product: 'fi-mix16', qty: 1, role: '16-channel mixer' },
@@ -1105,7 +1105,7 @@ export const SOLUTIONS: Solution[] = [
         items: [
           { product: 'fs15-array', qty: 4, role: 'Main column speakers, two per side' },
           { product: 'fs12-array', qty: 4, role: 'Delay column speakers on the side walls' },
-          { product: 'fi-sub15u', qty: 2, role: 'Subwoofers' },
+          { product: 'fs-sub15p', qty: 2, role: 'Subwoofers' },
           { product: 'fi-amp600dsp', qty: 2, role: '4-channel amplifiers: mains, delays and subwoofers' },
           { product: 'fi-p4x8-2', qty: 1, role: 'Speaker processor for delay, EQ and limiting' },
           { product: 'fi-dsp1616', qty: 1, role: 'Audio matrix with feedback cancellation and auto-mixing' },
@@ -1136,7 +1136,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: 'How many speakers does a 300-seat hall need?',
-        a: 'Typically a pair of main columns at the front and a pair of delay columns for the rear half, plus one subwoofer for music. That is our Medium package: two FS15-Array, two FS12-Array and one FI-SUB15U.',
+        a: 'Typically a pair of main columns at the front and a pair of delay columns for the rear half, plus one subwoofer for music. That is our Medium package: two FS15-Array, two FS12-Array and one FS-SUB15P.',
       },
       {
         q: 'How do I stop feedback from the lectern microphone?',
@@ -1144,7 +1144,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: 'Does a house of worship need a subwoofer?',
-        a: 'For speech only, no. For music, choirs, worship bands or film, one or two subwoofers such as the FI-SUB15U, which reaches 32 Hz, give a full sound without pushing the columns.',
+        a: 'For speech only, no. For music, choirs, worship bands or film, one or two subwoofers such as the FS-SUB15P, which reaches 38 Hz, give a full sound without pushing the columns.',
       },
       {
         q: 'Can the same system serve both services and concerts?',
