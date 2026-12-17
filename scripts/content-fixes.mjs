@@ -1932,6 +1932,40 @@ FIXES.push({
   })),
 });
 
+// FI-SMS4 (B/W) still had line breaks of the old site in the middle of sentences ("FI-SMS4<br>to be used",
+// "two-<br>way"), "4»" / "1»" for the inch sign, a lower-case "type" row and "This ceiling speaker" for a surface
+// mount speaker. Found while building its data sheet in the FI-CS3 layout (17 Dec 2026).
+FIXES.push({
+  id: '2026-12-17-fi-sms4-text-cleanup',
+  products: [
+    {
+      slug: 'fi-sms4-b-w',
+      replace: [
+        ['FI-SMS4<br>to be used', 'FI-SMS4 to be used'],
+        ['compact two-<br>way', 'compact two-way'],
+        ['This ceiling speaker<br>is designed', 'This speaker is designed'],
+        ['background music<br>(and/or paging)', 'background music (and/or paging)'],
+        ['4» PP Woofer', '4\\" PP Woofer'],
+        ['1» PEI', '1\\" PEI'],
+        ['["type","FI-SMS4 (B/W)"]', '["Type","FI-SMS4 (B/W)"]'],
+      ],
+    },
+  ],
+});
+
+// Data sheets in the FI-CS3 layout, the standard Gabriel and Tri agreed on 17 Dec 2026, for every sheet we had built
+// ourselves, plus FI-SMS4 (B/W) and FI-CB10 which had none. Built from the website data by
+// frogis-catalog-builder/datasheets/build_cs3_layout.py. New file names, because nginx lets browsers cache /uploads/
+// for 30 days; the old files stay where they were.
+const CS3_LAYOUT_SHEETS = ['fs4ip', 'fs8ip', 'fi-cb8', 'fi-cb10', 'fi-sub10u', 'fi-sms4-b-w', 'fi-sms8-b-w', 'fi-gs6dx',
+  'fi-mdx8', 'fi-sub8cs', 'fi-amp2600', 'fa-2x12tp'];
+FIXES.push({
+  id: '2026-12-17-cs3-layout-data-sheets',
+  products: CS3_LAYOUT_SHEETS.map((slug) => ({
+    slug, set: { files: [{ label: 'Data sheet', file: `uploads/documents/2026/12/${slug}-datasheet.pdf` }] },
+  })),
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
