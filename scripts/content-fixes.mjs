@@ -2002,6 +2002,22 @@ FIXES.push({
   ],
 });
 
+// User, 17 Dec 2026: take off the blurry old photos that have no sharper source and whose side of the product is
+// already shown by a sharp photo (angled front of FI-AMP8 and FI-P4X6K, TTM front with another screen and angled,
+// FI-VOX2 angled, the FA-3X10TP angled rear on FA-3X10T / FA-2X8A / FA-2X8TP).
+FIXES.push({
+  id: '2026-12-17-drop-blurry-duplicate-photos',
+  products: [
+    { slug: 'fa-2x8a', set: { images: ["uploads/products/2026/10/fa-2x8a-2-3f26c5.jpg", "uploads/products/2026/10/fa-2x8a-1-a85a0c.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg", "uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg"] } },
+    { slug: 'fa-2x8tp', set: { images: ["uploads/products/2026/10/fa-2x8tp-2-c5aab9.jpg", "uploads/products/2026/10/fa-2x8tp-1-e9256d.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg", "uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg"] } },
+    { slug: 'fa-3x10t', set: { images: ["uploads/products/2026/10/fa-3x10t-2-8de26e.jpg", "uploads/products/2026/10/fa-3x10t-1-a9af80.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg"] } },
+    { slug: 'fi-amp8', set: { images: ["uploads/products/2026/10/fi-amp8-1-2abc96.jpg", "uploads/products/2026/11/fi-amp8-2-2c2dde.jpg"] } },
+    { slug: 'fi-p4x6k', set: { images: ["uploads/products/2026/10/fi-p4x6k-1-417afc.jpg", "uploads/products/2026/10/fi-p4x6k-2-d2905b.jpg", "uploads/2025/09/FI-P4X6K-3.jpg"] } },
+    { slug: 'fi-vox2', set: { images: ["uploads/products/2026/12/fi-vox2-1-896cab.jpg", "uploads/products/2026/12/fi-vox2-2-b0d7df.jpg", "uploads/2018/08/vox2_3.jpg", "uploads/2018/08/vox2_2.jpg"] } },
+    { slug: 'ttm-series', set: { images: ["uploads/products/2026/12/ttm-series-1-352553.jpg", "uploads/products/2026/12/ttm-series-rear-2c95a3.jpg"] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
