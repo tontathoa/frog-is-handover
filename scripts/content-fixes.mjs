@@ -1894,6 +1894,44 @@ FIXES.push({
   })),
 });
 
+// Gabriel, 17 Dec 2026: the amplifier photos on FI-AMP300X2V / FI-AMP500X2V were blurry (the old 492 px web images;
+// FI-AMP500X2V even showed the FI-AMP300X2V front). New photos are rendered from the vector drawings in their own
+// data sheets. Both amplifiers have Phoenix inputs and outputs only: no XLR inputs, no Speakon outputs.
+const AMP_X2V_CONNECTORS = [
+  ['Two channel separate balanced line inputs by XLR Female', 'Two channel separate balanced line inputs on Phoenix connectors'],
+  ['Two Speakon (4 contacts) and Two Phoenix output connectors', 'Two Phoenix output connectors'],
+];
+FIXES.push({
+  id: '2026-12-17-amp-x2v-photos-connectors',
+  products: [
+    {
+      slug: 'fi-amp300x2v',
+      set: { images: ['uploads/products/2026/12/fi-amp300x2v-1-9ecec1.jpg', 'uploads/products/2026/12/fi-amp300x2v-2-f14242.jpg'] },
+      replace: AMP_X2V_CONNECTORS,
+    },
+    {
+      slug: 'fi-amp500x2v',
+      set: { images: ['uploads/products/2026/12/fi-amp500x2v-1-7b80bb.jpg', 'uploads/products/2026/12/fi-amp500x2v-2-f14242.jpg'] },
+      replace: AMP_X2V_CONNECTORS,
+    },
+  ],
+});
+
+// The same correction in both amplifiers' data sheets and user's guides (Phoenix connectors only). The PDFs are the
+// factory files with only those lines changed (frogis-catalog-builder/datasheets/revise_amp_x2v*.py).
+FIXES.push({
+  id: '2026-12-17-amp-x2v-documents',
+  products: ['fi-amp300x2v', 'fi-amp500x2v'].map((slug) => ({
+    slug,
+    set: {
+      files: [
+        { label: 'Data sheet', file: `uploads/documents/2026/12/${slug}-data-sheet.pdf` },
+        { label: 'Manual', file: `uploads/documents/2026/12/${slug}-manual.pdf` },
+      ],
+    },
+  })),
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
