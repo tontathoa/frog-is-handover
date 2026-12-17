@@ -1966,6 +1966,42 @@ FIXES.push({
   })),
 });
 
+// Gabriel, 17 Dec 2026: blurry photos are not acceptable. These were old 492 px web images, shown 1.5-2x
+// enlarged in the product gallery. Each is replaced by the same view at full size from the product's own data sheet
+// or manual (embedded photo, or the vector drawing rendered at 6x for the FI-AMP300DP rear); FP-BRACKET1 now shows
+// the data sheet's drawing, whose figures (0-30 deg, 370 mm) match its specs. The FA-3X10T rear photo is shared by
+// FA-2X8A and FA-2X8TP. Mic photos are rotated where the old one lay horizontal. FI-MC100: its "Manual" was a large
+// product photo, now used as its second photo.
+FIXES.push({
+  id: '2026-12-17-sharp-photos-from-pdfs',
+  products: [
+    { slug: 'fi-wp2v', set: { images: ["uploads/products/2026/10/fi-wp2v-1-0b504e.jpg", "uploads/products/2026/10/fi-wp2hl-2-73b24a.jpg", "uploads/2018/09/FI-WP2V-4.jpg", "uploads/products/2026/12/fi-wp2v-4-2cbe5e.jpg", "uploads/products/2026/12/fi-wp2v-5-e6ce2e.jpg", "uploads/products/2026/12/fi-wp2v-6-e1720a.jpg"] } },
+    { slug: 'fi-wp2hl', set: { images: ["uploads/2024/05/FI-WP2HL.jpg", "uploads/products/2026/10/fi-wp2hl-2-73b24a.jpg", "uploads/products/2026/10/fi-wp2hl-4-2dd237.jpg", "uploads/products/2026/10/fi-wp2hl-5-155928.jpg", "uploads/products/2026/10/fi-wp2hl-6-dc1b77.jpg", "uploads/products/2026/12/fi-wp2v-6-e1720a.jpg"] } },
+    { slug: 'fi-vox2', set: { images: ["uploads/products/2026/12/fi-vox2-1-896cab.jpg", "uploads/products/2026/12/fi-vox2-2-b0d7df.jpg", "uploads/2018/08/FI-VOX1-3.jpg", "uploads/2018/08/vox2_3.jpg", "uploads/2018/08/vox2_2.jpg"] } },
+    { slug: 'fa-3x10t', set: { images: ["uploads/products/2026/10/fa-3x10t-2-8de26e.jpg", "uploads/products/2026/10/fa-3x10t-1-a9af80.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg", "uploads/2025/07/FA-3X10TP-3.jpg"] } },
+    { slug: 'fa-2x8a', set: { images: ["uploads/products/2026/10/fa-2x8a-2-3f26c5.jpg", "uploads/products/2026/10/fa-2x8a-1-a85a0c.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg", "uploads/2025/07/FA-3X10TP-3.jpg", "uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg"] } },
+    { slug: 'fa-2x8tp', set: { images: ["uploads/products/2026/10/fa-2x8tp-2-c5aab9.jpg", "uploads/products/2026/10/fa-2x8tp-1-e9256d.jpg", "uploads/products/2026/12/fa-3x10tp-rear-5c4024.jpg", "uploads/2025/07/FA-3X10TP-3.jpg", "uploads/products/2026/12/fa-2x12tp-nogrille-4683a5.jpg"] } },
+    { slug: 'fp-bracket1', set: { images: ["uploads/products/2026/12/fp-bracket1-1-99941f.jpg"] } },
+    { slug: 'sub6p', set: { images: ["uploads/products/2026/12/sub6p-1-23ad90.jpg", "uploads/products/2026/12/sub6p-2-edba50.jpg", "uploads/products/2026/12/sub6p-3-eb1653.jpg"] } },
+    { slug: 'ttm-series', set: { images: ["uploads/products/2026/12/ttm-series-1-352553.jpg", "uploads/2023/09/TTM-Series-2.jpg", "uploads/products/2026/12/ttm-series-rear-2c95a3.jpg", "uploads/2023/09/TTM-Series-4.jpg"] } },
+    { slug: 'fi-amp300dp', set: { images: ["uploads/products/2026/10/fi-amp300dp-1-be7390.jpg", "uploads/products/2026/12/fi-amp300dp-rear-542162.jpg"] } },
+    { slug: 'fi-mc100', set: { images: ["uploads/2023/09/FI-MC100-3.jpg", "uploads/products/2026/12/fi-mc100-2-39177f.jpg", "uploads/2023/09/FI-MC100-2.jpg"] } },
+  ],
+});
+
+// FI-MC100 gets its first data sheet, in the FI-CS3 layout (build_cs3_layout.py). Its "Manual" download was a product
+// photo, not a manual (that photo is now its second picture), so it is replaced by the data sheet.
+FIXES.push({
+  id: '2026-12-17-fi-mc100-data-sheet',
+  products: [
+    {
+      slug: 'fi-mc100',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/documents/2026/12/fi-mc100-datasheet.pdf' }] },
+      replace: [['["multi-purpose room","Conference room"]', '["Multi-purpose rooms","Conference rooms"]']],
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
