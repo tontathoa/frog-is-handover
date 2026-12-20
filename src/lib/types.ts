@@ -1,7 +1,7 @@
 export type ProductFile = { label: string; file: string };
 
 /** The product lines; a product without a line is shared (listed under Installation and Performance). */
-export type ProductLine = 'installation' | 'performance' | 'portable';
+export type ProductLine = 'installation' | 'performance' | 'outdoor';
 export type SpecSection = { title: string; rows: string[][] };
 
 export type Product = {
@@ -20,7 +20,7 @@ export type Product = {
   /** Slug of the collection the product belongs to. */
   collection: string | null;
   isNew: boolean;
-  /** Installation, Performance or Portable; null = shared (accessories). */
+  /** Installation, Performance or Outdoor; null = shared (accessories). */
   line: ProductLine | null;
   /** Line name the product belongs to (e.g. "TORO", "PIPA Slim"); null = none (accessories). */
   series: string | null;

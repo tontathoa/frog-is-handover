@@ -21,7 +21,7 @@ type Row = {
 type CollectionOption = { id: number; name: string };
 
 const PER_FETCH = 30;
-const LINE_BADGE: Record<ProductLine, string> = { installation: 'adm-badge--blue', performance: 'adm-badge--primary', portable: 'adm-badge--amber' };
+const LINE_BADGE: Record<ProductLine, string> = { installation: 'adm-badge--blue', performance: 'adm-badge--primary', outdoor: 'adm-badge--amber' };
 
 export default function ProductManager() {
   const [rows, setRows] = useState<Row[]>([]);

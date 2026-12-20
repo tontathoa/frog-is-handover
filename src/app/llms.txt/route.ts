@@ -17,7 +17,7 @@ export async function GET() {
 
   out.push(`# ${site.name}`, '', `> ${site.description}`, '');
   out.push(
-    `${site.name} ("${site.tagline}") designs loudspeakers, subwoofers, amplifiers, mixers and microphones for permanent installation, live sound and portable use. ` +
+    `${site.name} ("${site.tagline}") designs loudspeakers, subwoofers, amplifiers, mixers and microphones for permanent installation, live sound and outdoor use. ` +
       'R&D is in Florence, Italy; the sales and project office is in Hong Kong. Products are sold through integrators and partners; enquiries go through the contact page.',
     '',
   );

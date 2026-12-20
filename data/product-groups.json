@@ -24,25 +24,25 @@
   "line": "performance"
  },
  "fi-sms4-b-w": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-sms6-b-w": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-sms6pro": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-sms6eco": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-m50": {
   "line": "installation"
  },
  "fi-ct4ip": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-ct6ip": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-ct5": {
   "line": "performance"
@@ -51,10 +51,10 @@
   "line": "performance"
  },
  "fs12": {
-  "line": "portable"
+  "line": "performance"
  },
  "fs15": {
-  "line": "portable"
+  "line": "performance"
  },
  "fs2x3": {
   "line": "performance"
@@ -72,7 +72,7 @@
   "line": "performance"
  },
  "fs4ip": {
-  "line": "performance"
+  "line": "outdoor"
  },
  "fa-x4t": {
   "line": "performance"
@@ -81,7 +81,8 @@
   "line": "performance"
  },
  "fa-2x10s": {
-  "line": "performance"
+  "line": "performance",
+  "collection": "subwoofers"
  },
  "fa-2x8a": {
   "line": "performance"
@@ -144,7 +145,7 @@
   "line": "installation"
  },
  "fi-sub12ip": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-sub10p": {
   "line": "performance"
@@ -323,16 +324,16 @@
   "line": "performance"
  },
  "fs8ip": {
-  "line": "performance"
+  "line": "outdoor"
  },
  "fi-sms8-b-w": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-gs6dx": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-mdx8": {
-  "line": "installation"
+  "line": "outdoor"
  },
  "fi-sub8cs": {
   "line": "installation"

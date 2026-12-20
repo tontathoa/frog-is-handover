@@ -2018,6 +2018,88 @@ FIXES.push({
   ],
 });
 
+// Gabriel, WeChat 2026-12-19: the Portable line becomes Outdoor, for every IP65 waterproof speaker (his list
+// "FROG-IS Waterproof Loudspeaker Range", issue 18 Dec 2026; FI-CT8IP and FI-CS2IP on it are not on the site). They leave
+// Installation / Performance. FS12 and FS15, the only Portable products, go to Performance (the user's choice).
+FIXES.push({
+  id: '2026-12-19-outdoor-line',
+  products: [
+    { slug: 'fi-ct4ip', set: { product_line: 'outdoor' } },
+    { slug: 'fi-ct6ip', set: { product_line: 'outdoor' } },
+    { slug: 'fi-mdx8', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sms4-b-w', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sms6-b-w', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sms8-b-w', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sms6pro', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sms6eco', set: { product_line: 'outdoor' } },
+    { slug: 'fi-gs6dx', set: { product_line: 'outdoor' } },
+    { slug: 'fs4ip', set: { product_line: 'outdoor' } },
+    { slug: 'fs8ip', set: { product_line: 'outdoor' } },
+    { slug: 'fi-sub12ip', set: { product_line: 'outdoor' } },
+    { slug: 'fs12', set: { product_line: 'performance' } },
+    { slug: 'fs15', set: { product_line: 'performance' } },
+  ],
+});
+
+// Tri, WeChat 2026-12-20 09:28-09:47 (Gabriel agreed): under "All" each family stays together (no Rana between two
+// Bufo), in Point source, Slimline array and Ceiling (and the same for the other lists); FA-2X10S leaves the High performance arrays for the Subwoofers
+// (Tri's idea to file it under Andria is still open, so it keeps its Golia family, after Andria). Families in display
+// order, each from small to big; getProducts() also keeps a family together if a later product breaks the order.
+const FAMILY_ORDER_2 = {
+  'point-source-speakers': [
+    'fi-ct5', 'fi-cb8', 'fi-cb10', 'fi-m50',                                   // Rana
+    'fi-ct8', 'fi-ct8x2', 'fi-ct15p',                                          // Toro
+    'fp8', 'fp8p', 'fp12', 'fp12p', 'fp15', 'fp15p',                           // Girino
+    'fi-ct4ip', 'fi-ct6ip', 'fi-gs6dx',                                        // Bufo
+    'fi-sms4-b-w', 'fi-sms6-b-w', 'fi-sms6eco', 'fi-sms6pro', 'fi-sms8-b-w',   // Triton
+    'fi-cc4', 'fi-cc8'],                                                       // hidden
+  'slimline-array-speaker-systems': [
+    'fs2x3', 'fs4x3', 'fs4ip', 'fs8ip', 'fs12-array', 'fs15-array',            // Sala
+    'fs4d',                                                                    // Vetro
+    'fs12', 'fs15'],                                                           // Girino
+  'high-performance-array-speaker-systems': ['fa-x4t', 'fa-2x6t', 'fa-2x8a', 'fa-2x8tp', 'fa-2x12tp', 'fa-3x10t'],
+  'ceiling-speakers': [
+    'fi-cs2w', 'fi-cs3', 'fi-cs4w', 'fi-cs5w', 'fi-cs6w', 'fi-cs6bt', 'fi-cs8w', 'fi-mdx8',   // Hyla
+    'fi-cs6d', 'fi-cs8d',                                                      // Vetro
+    'fi-hps5w-b', 'fi-hps6w-b'],                                               // Vola
+  subwoofers: [
+    'sub6p', 'fi-sub6a', 'fi-sub8cs', 'csub6p',                                // Pico
+    'fi-sub10p', 'fi-sub10a', 'fi-sub12p', 'fi-sub12a',                        // Pipa Twin
+    'fi-sub10u', 'fi-sub15u',                                                  // Pipa Slim
+    'fi-sub12ip',                                                              // Bufo
+    'fi-sub15a', 'fi-sub18a', 'fs-sub12', 'fs-sub12p', 'fs-sub15', 'fs-sub15p', 'fa-sub18x2p', 'fi-sub21p',   // Andria
+    'fa-2x10s'],                                                               // Golia
+  // not in Tri's list, but the same rule: Anura DSP sat before and after the plain Anura amps, Coro and Morfo were mixed
+  'amplifier-mixer': [
+    'fi-amp2', 'fi-amp4', 'fi-amp8', 'fi-amp4k', 'fi-amp300x2v', 'fi-amp500x2', 'fi-amp500x2v', 'fi-amp850x2',
+    'fi-amp2600', 'fi-amp450x4',                                               // Anura
+    'fi-amp4d', 'fi-amp300dp', 'fi-amp600dsp', 'fi-amp850dsp', 'fi-amp1200dsp', 'ttm-series',   // Anura DSP
+    'fi-amp350ktv', 'fi-p4x6k', 'fi-mix6', 'fi-mix8', 'fi-mix8a', 'fi-mix16', 'fi-mix24',        // Coro
+    'fi-p4x8-2', 'fi-dsp1616', 'fi-pow8', 'fi-v48v2', 'fi-dsp0808'],          // Morfo
+};
+FIXES.push({
+  id: '2026-12-20-families-together',
+  products: [
+    { slug: 'fa-2x10s', collection: 'subwoofers' },
+    ...Object.values(FAMILY_ORDER_2).flatMap((slugs) => slugs.map((slug, i) => ({ slug, set: { sort_order: i + 1 } }))),
+  ],
+});
+
+// Tri, WeChat 2026-12-20 09:39-09:47: FA-X4T shows one cabinet like the other array modules (the top cabinet of the
+// stacked front photo, cut at the joint; no single-cabinet photo exists in its data sheet or manual), and the two Hyla
+// ceiling speakers without a logo (FI-CS5W, FI-CS6BT) get the green FROGIS print in the centre of the grille, at the
+// size of the FI-CS6W print (about 7.5 % of the grille). Originals stay on disk.
+FIXES.push({
+  id: '2026-12-20-x4t-single-ceiling-logos',
+  products: [
+    { slug: 'fa-x4t', frontImage: 'uploads/products/2026/12/fa-x4t-single-7f39e2.jpg', addFront: true },
+    { slug: 'fi-cs5w', set: { images: ['uploads/products/2026/12/fi-cs5w-logo-aaef00.jpg', 'uploads/products/2026/10/fi-cs5w-1-32527a.jpg',
+      'uploads/products/2026/10/fi-cs5w-2-27862c.jpg', 'uploads/products/2026/10/fi-cs5w-4-17a8d1.jpg', 'uploads/products/2026/10/fi-cs5w-5-86f1e3.jpg'] } },
+    { slug: 'fi-cs6bt', set: { images: ['uploads/products/2026/12/fi-cs6bt-logo-fe650a.jpg', 'uploads/products/2026/10/fi-cs6bt-2-278818.jpg',
+      'uploads/products/2026/10/fi-cs6bt-3-9c194f.jpg'] } },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);

@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       { source: '/download', destination: '/brochure/', permanent: true },
       { source: '/downloads', destination: '/brochure/', permanent: true },
       { source: '/order-form', destination: '/contact/', permanent: true },
+      // the Portable line became Outdoor (2026-12-19); FS12 / FS15 moved to Performance
+      { source: '/products/portable', destination: '/products/outdoor/', permanent: true },
       // renamed products (FI-CC12 / FI-CC10 are really the FI-CB8 / FI-CB10)
       { source: '/product/fi-cc12', destination: '/product/fi-cb8/', permanent: true },
       { source: '/product/fi-cc10', destination: '/product/fi-cb10/', permanent: true },

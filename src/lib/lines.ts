@@ -34,12 +34,12 @@ export const PRODUCT_LINES: LineInfo[] = [
     shared: true,
   },
   {
-    value: 'portable',
-    label: 'Portable',
-    tagline: 'Plug in and play anywhere.',
-    text: 'Self-contained portable column PA systems with built-in DSP and Bluetooth: set up in minutes for musicians, events, classes and pop-up venues.',
-    photo: '/img/lines/portable.jpg',
-    credit: 'XS Xue',
+    value: 'outdoor',
+    label: 'Outdoor',
+    tagline: 'Made for sun, rain and humidity.',
+    text: 'IP65 waterproof loudspeakers for permanent outdoor and wet-area installation in terraces, pools, gardens, resorts and parks.',
+    photo: '/img/lines/outdoor.jpg',
+    credit: 'Shawn Lee',
     shared: false,
   },
 ];
@@ -57,7 +57,7 @@ export function lineHref(line: ProductLine | 'all'): string {
   return line === 'all' ? '/products/' : `/products/${line}/`;
 }
 
-/** A product without a line is shared: it counts under, and shows in, the lines marked `shared` (not Portable). */
+/** A product without a line is shared: it counts under, and shows in, the lines marked `shared` (not Outdoor). */
 export function inLine(productLine: ProductLine | null, line: ProductLine | 'all'): boolean {
   if (line === 'all') return true;
   if (productLine === null) return PRODUCT_LINES.find((item) => item.value === line)?.shared ?? false;

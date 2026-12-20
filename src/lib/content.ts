@@ -111,7 +111,24 @@ export async function getCollection(slug: string): Promise<Collection | null> {
   return (await getCollections()).find((c) => c.slug === slug) ?? null;
 }
 
-/** Visible products, grouped by collection order, then by their own order. */
+/**
+ * Products of one family (series) stay together inside their collection (partner, WeChat 2026-12-20: no Rana between
+ * two Bufo). A family takes the place of its first product; products keep their own order within it.
+ */
+function groupByFamily(products: Product[]): Product[] {
+  const first = new Map<string, number>();
+  products.forEach((product, index) => {
+    const key = `${product.collection ?? ''}|${product.series ?? `#${product.slug}`}`;
+    if (!first.has(key)) first.set(key, index);
+  });
+  const rank = (product: Product) => first.get(`${product.collection ?? ''}|${product.series ?? `#${product.slug}`}`)!;
+  return products
+    .map((product, index) => ({ product, index }))
+    .sort((a, b) => rank(a.product) - rank(b.product) || a.index - b.index)
+    .map(({ product }) => product);
+}
+
+/** Visible products, grouped by collection order, then by family, then by their own order. */
 export const getProducts = cache(async (collectionSlug?: string): Promise<Product[]> => {
   const params: SqlValue[] = [];
   let where = 'WHERE p.is_active = 1 AND (c.id IS NULL OR c.is_active = 1)';
@@ -120,7 +137,7 @@ export const getProducts = cache(async (collectionSlug?: string): Promise<Produc
     params.push(collectionSlug);
   }
   const rows = await query(`${PRODUCT_SELECT} ${where} ORDER BY (c.id IS NULL), c.sort_order, p.sort_order, p.id`, params);
-  return rows.map(toProduct);
+  return groupByFamily(rows.map(toProduct));
 });
 
 export const getProduct = cache(async (slug: string): Promise<Product | null> => {
