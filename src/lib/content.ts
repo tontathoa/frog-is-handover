@@ -145,8 +145,12 @@ export const getProduct = cache(async (slug: string): Promise<Product | null> =>
   return row ? toProduct(row) : null;
 });
 
+/** Home page "New products": accessories and adaptors stay out even when marked new (user, 2026-12-21). */
 export const getNewProducts = cache(async (): Promise<Product[]> => {
-  const rows = await query(`${PRODUCT_SELECT} WHERE p.is_active = 1 AND p.is_new = 1 ORDER BY p.created_at DESC, p.id DESC LIMIT 16`);
+  const rows = await query(
+    `${PRODUCT_SELECT} WHERE p.is_active = 1 AND p.is_new = 1 AND COALESCE(c.slug, '') <> 'accessories'
+     ORDER BY p.created_at DESC, p.id DESC LIMIT 16`,
+  );
   return rows.map(toProduct);
 });
 
