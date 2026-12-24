@@ -168,7 +168,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Subwoofers',
         slugs: ['fi-sub12a', 'fi-sub18a', 'fi-sub10a'],
-        why: 'The FI-SUB12A reaches 35 Hz with a built-in 350 W amplifier; the FI-SUB18A adds 1,200 W and 127 dB maximum SPL for dance floors.',
+        why: 'The FI-SUB12A reaches 30 Hz with a built-in 350 W amplifier; the FI-SUB18A adds 1,200 W and 127 dB maximum SPL for dance floors.',
       },
       {
         role: 'Amplifiers',
@@ -245,7 +245,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: 'Do I need a subwoofer in a bar?',
-        a: 'Yes, if people dance or the music is bass-heavy. Compact full-range speakers stop around 90 Hz (the FI-CB8 is rated from 91 Hz at -10 dB), so a subwoofer such as the FI-SUB12A, which reaches 35 Hz, carries the bass. One or two subwoofers suit rooms up to 200 m².',
+        a: 'Yes, if people dance or the music is bass-heavy. Compact full-range speakers stop around 90 Hz (the FI-CB8 is rated from 91 Hz at -10 dB), so a subwoofer such as the FI-SUB12A, which reaches 30 Hz, carries the bass. One or two subwoofers suit rooms up to 200 m².',
       },
       {
         q: 'Can the lounge be quieter than the bar?',
@@ -540,7 +540,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Subwoofers',
         slugs: ['fi-sub12a', 'fi-sub18a'],
-        why: 'The FI-SUB12A reaches 35 Hz with its own 350 W amplifier; the FI-SUB18A delivers 1,200 W and 127 dB for spin and dance studios.',
+        why: 'The FI-SUB12A reaches 30 Hz with its own 350 W amplifier; the FI-SUB18A delivers 1,200 W and 127 dB for spin and dance studios.',
       },
       {
         role: 'Instructor microphones',

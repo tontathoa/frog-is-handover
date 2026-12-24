@@ -65,7 +65,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
       },
       {
         q: 'What does the Dante column FS4D need to run?',
-        a: 'FS4D connects with one RJ-45 cable to a PoE network switch (802.3af, 802.3at or 802.3bt) and receives its audio as a Dante stream, routed with Dante Controller. It is rated 120 W with 120° horizontal and 20° vertical coverage, and needs no separate amplifier or speaker cable.',
+        a: 'FS4D connects with one RJ-45 cable to a PoE network switch (802.3af, 802.3at or 802.3bt) and receives its audio as a Dante stream, routed with Dante Controller. It is rated 60 W with 120° horizontal and 20° vertical coverage, and needs no separate amplifier or speaker cable.',
       },
       {
         q: 'Which amplifier suits the passive columns?',

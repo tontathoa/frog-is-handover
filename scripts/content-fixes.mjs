@@ -2100,6 +2100,42 @@ FIXES.push({
   ],
 });
 
+// Tri, WeChat 2026-12-22 15:46: FI-SUB12P and FI-SUB12A are 30-250 Hz (was 35-250 Hz), so they qualify as movie subs.
+// Page 2 of both data sheets and the three FI-SUB12A lines in src/content/solutions.ts were changed with it. The data
+// sheets get a new path because browsers keep the old one for 30 days; the old path serves the same new file.
+FIXES.push({
+  id: '2026-12-24-sub12-30hz',
+  products: ['fi-sub12p', 'fi-sub12a'].map((slug) => ({
+    slug,
+    set: { files: [{ label: 'Data sheet', file: `uploads/2026/12/${slug.toUpperCase()}.pdf` }] },
+    specRows: [{ row: 'Frequency response', match: '35 Hz', rows: [['Frequency response', '30 Hz – 250 Hz']] }],
+  })),
+});
+
+// Gabriel, WeChat 2026-12-24 14:06-14:37: FI-SMS6(PRO) is IP65 (was "IPX56"), the FI-SUB18A DSP presets are FLAT / KICK /
+// DEEP (the feature list said Music Club Speech), FS4D is rated 60 W at 8 ohm (was 120 W). The three data sheets say the
+// same; they get a new path because browsers keep the old one for 30 days, and the old paths serve the corrected files.
+FIXES.push({
+  id: '2026-12-24-ip65-presets-fs4d-power',
+  products: [
+    {
+      slug: 'fi-sms6pro',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-SMS6-PRO.pdf' }] },
+      replace: [['Waterproof grade IPX56', 'Waterproof grade IP65']],
+    },
+    {
+      slug: 'fi-sub18a',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-SUB18A.pdf' }] },
+      replace: [['DSP presets: Music Club Speech', 'DSP presets: FLAT / KICK / DEEP']],
+    },
+    {
+      slug: 'fs4d',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FS4D.pdf' }] },
+      specRows: [{ row: 'Rated power', match: '120W', rows: [['Rated power', '60 W @ 8 Ohm']] }],
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
