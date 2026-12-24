@@ -2136,6 +2136,17 @@ FIXES.push({
   ],
 });
 
+// Gabriel, WeChat 2026-12-24 14:54: FA-SUB21P has a frequency range of 30-500 Hz ("20Hz - 120 KHz +/- 3dB" was wrong). The
+// data sheet says the same; new path for the same reason as above.
+FIXES.push({
+  id: '2026-12-24-fa-sub21p-range',
+  products: [{
+    slug: 'fi-sub21p',
+    set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FA-SUB21P.pdf' }] },
+    specRows: [{ row: 'Frequency Response', match: '120 KHz', rows: [['Frequency Range', '30 Hz – 500 Hz']] }],
+  }],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
