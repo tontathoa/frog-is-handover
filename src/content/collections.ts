@@ -69,7 +69,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
       },
       {
         q: 'Which amplifier suits the passive columns?',
-        a: 'FS2X3 and FS12-Array are 8 Ω, FS15-Array 6 Ω and FS4X3 4 Ω, rated from 60 W to 360 W. As a rule of thumb, choose an amplifier channel at or somewhat above the column rating into its impedance: a multi-channel amplifier such as FI-Amp4 (4 × 240 W at 4 Ω) covers several smaller columns, and FI-AMP600DSP adds processing for larger systems. [See the amplifiers](/collection/amplifier-mixer/).',
+        a: 'FS2X3 and FS12-Array are 8 Ω, FS15-Array 6 Ω and FS4X3 4 Ω, rated from 60 W to 360 W. As a rule of thumb, choose an amplifier channel at or somewhat above the column rating into its impedance: a multi-channel amplifier such as FI-Amp4 (4 × 250 W at 4 Ω) covers several smaller columns, and FI-AMP600DSP adds processing for larger systems. [See the amplifiers](/collection/amplifier-mixer/).',
       },
     ],
     solutions: ['auditorium-worship', 'conference-office', 'school', 'events-rental'],
@@ -191,7 +191,7 @@ export const COLLECTION_COPY: Record<string, CollectionCopy> = {
     h1: 'Amplifiers, processors and mixers',
     intro: [
       'This range covers the electronics between the sources and the speakers: power amplifiers to drive passive speakers, DSP processors to route, equalise and protect them, and mixers for live inputs. Pick the amplifier by load type first, 70V/100V constant voltage or 4/8 Ω low impedance, then by channel count and power per channel.',
-      'For background music on 70V/100V lines, FI-AMP300X2V and FI-AMP500X2V offer 4 Ω/8 Ω and 70V/100V direct outputs, and [FI-AMP300DP](/product/fi-amp300dp/) gives 4 × 300 W at 8 Ω with DSP, 70V/100V terminals and an optional Dante input. FI-Amp4D is a compact 4 × 50 W amplifier with DSP, Bluetooth and a USB player for small shops and cafes. For low-impedance speakers, the 1U FI-Amp2, FI-Amp4 and FI-Amp8 deliver 240 W per channel at 4 Ω; FI-AMP600DSP, FI-AMP850DSP and FI-AMP1200DSP add DSP; and the [FI-AMP8K4D](/product/ttm-series/) touring amplifier delivers 4 × 2000 W at 4 Ω with Dante/AES67 and AES3 inputs.',
+      'For background music on 70V/100V lines, FI-AMP300X2V and FI-AMP500X2V offer 4 Ω/8 Ω and 70V/100V direct outputs, and [FI-AMP300DP](/product/fi-amp300dp/) gives 4 × 300 W at 8 Ω with DSP, 70V/100V terminals and an optional Dante input. FI-Amp4D is a compact 4 × 50 W amplifier with DSP, Bluetooth and a USB player for small shops and cafes. For low-impedance speakers, the 1U FI-Amp2, FI-Amp4 and FI-Amp8 deliver 250 W per channel at 4 Ω; FI-AMP600DSP, FI-AMP850DSP and FI-AMP1200DSP add DSP; and the [FI-AMP8K4D](/product/ttm-series/) touring amplifier delivers 4 × 2000 W at 4 Ω with Dante/AES67 and AES3 inputs.',
       'For processing, [FI-P4X8](/product/fi-p4x8-2/) is a 4-in, 8-out speaker management processor, FI-DSP1616 a 16-channel matrix with phantom power, and FI-POW8 switches mains power to 8 channels in sequence. The CORO mixers run from the 6-channel FI-MIX6 to the 24-channel FI-Mix24, plus the powered FI-MIX8A. For distributed systems, match a constant-voltage amplifier to the taps of the [ceiling speakers](/collection/ceiling-speakers/).',
     ],
     faq: [

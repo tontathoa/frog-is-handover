@@ -173,7 +173,7 @@ export const SOLUTIONS: Solution[] = [
       {
         role: 'Amplifiers',
         slugs: ['fi-amp4', 'fi-amp600dsp', 'fi-amp850dsp'],
-        why: 'Four-channel 1U amplifiers from 4 x 240 W to 4 x 1,200 W at 4 Ω, enough to drive two speakers per channel with separate volume controls per zone.',
+        why: 'Four-channel 1U amplifiers from 4 x 250 W to 4 x 1,200 W at 4 Ω, enough to drive two speakers per channel with separate volume controls per zone.',
       },
       {
         role: 'Mixer and microphones',

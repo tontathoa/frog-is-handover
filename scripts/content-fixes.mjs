@@ -2147,6 +2147,43 @@ FIXES.push({
   }],
 });
 
+// Gabriel, WeChat 2026-12-25 13:14: FI-AMP2/4/8 give 250 W per channel at 4 ohm (240 W was wrong; 8 ohm and bridged power
+// stay), FI-AMP4K has 4 volume controls, FI-AMP850DSP gives 850 W per channel at 8 ohm. The PDFs, including the volume
+// controls of FI-AMP500X2 and FI-AMP850X2 (2, not 8), are corrected as well; new paths because /uploads is cached.
+const AMP248_MANUAL = { label: 'Manual', file: 'uploads/2026/12/FI-AMP248-manual.pdf' };
+FIXES.push({
+  id: '2026-12-31-fi-amp-corrections',
+  products: [
+    {
+      slug: 'fi-amp2',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP2.pdf' }, AMP248_MANUAL] },
+      replace: [['240 Watts per channel at 4Ω', '250 Watts per channel at 4Ω'], ['2 x 240 W', '2 x 250 W']],
+    },
+    {
+      slug: 'fi-amp4',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP4.pdf' }, AMP248_MANUAL] },
+      replace: [['240 Watts per channel at 4Ω', '250 Watts per channel at 4Ω'], ['4 x 240 W', '4 x 250 W']],
+    },
+    {
+      slug: 'fi-amp8',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2018/08/FI-AMP8-1.pdf' }, AMP248_MANUAL] },
+      replace: [['240 Watts per channel at 4Ω', '250 Watts per channel at 4Ω'], ['8 x 240 W', '8 x 250 W']],
+    },
+    { slug: 'fi-amp500x2', set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP500X2.pdf' }] } },
+    { slug: 'fi-amp850x2', set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP850X2.pdf' }] } },
+    {
+      slug: 'fi-amp4k',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP4K.pdf' }] },
+      replace: [['8 x Volume Ctl.', '4 x Volume Ctl.']],
+    },
+    {
+      slug: 'fi-amp850dsp',
+      set: { files: [{ label: 'Data sheet', file: 'uploads/2026/12/FI-AMP850DSP.pdf' }] },
+      replace: [['4 x 800 W', '4 x 850 W']],
+    },
+  ],
+});
+
 const JSON_COLUMNS = new Set(['images', 'files', 'features', 'applications', 'specs']);
 const TEXT_COLUMNS = ['subtitle', 'description', 'features', 'applications', 'specs'];
 const COLUMNS = new Set(['title', 'subtitle', 'description', 'sort_order', 'is_active', 'is_new', 'product_line', 'series', ...JSON_COLUMNS]);
